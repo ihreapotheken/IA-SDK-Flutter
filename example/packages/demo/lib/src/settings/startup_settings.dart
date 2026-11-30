@@ -76,6 +76,11 @@ class ExampleStartupSettings {
   ///
   IaSdkConfigurationServerEnvironment get effectiveServerEnvironment => serverEnvironment ?? buildServerEnvironment;
 
+  /// The native SDK branch this build was compiled against, passed as `--dart-define iaNativeBranch=…`
+  /// by the "Native SDK from branch" CI deploy. Empty for normal builds against a released SDK.
+  ///
+  static String get buildNativeBranch => const String.fromEnvironment('iaNativeBranch');
+
   /// [isAnalyticsEnabled], or on outside production when it isn't set.
   ///
   bool get effectiveIsAnalyticsEnabled {

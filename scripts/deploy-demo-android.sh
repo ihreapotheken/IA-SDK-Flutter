@@ -15,8 +15,12 @@ PROJECT_DIR="$SCRIPT_DIR/.."
 # Setup the environment variables.
 source $SCRIPT_DIR/dev-env-setup.sh
 
+# Native SDK branch this build is compiled against, surfaced in the demo's Startup settings.
+# The "Native SDK from branch" CI job exports ANDROID_BRANCH; empty for a normal released build.
+IA_NATIVE_BRANCH="${IA_NATIVE_BRANCH:-${ANDROID_BRANCH:-}}"
+
 # Change current working directory.
-cd "$PROJECT_DIR/example" 
+cd "$PROJECT_DIR/example"
 
 # Clean any temporary files.
 flutter clean
@@ -29,7 +33,8 @@ flutter clean
 flutter build apk --release --flavor "$IA_FLAVOR" \
   --build-name="$APP_SDK_BUILD_VERSION" \
   --build-number="$APP_SDK_BUILD_NUMBER" \
-  --dart-define=iaServerEnv="$IA_SERVER_ENV" || exit 1
+  --dart-define=iaServerEnv="$IA_SERVER_ENV" \
+  --dart-define=iaNativeBranch="$IA_NATIVE_BRANCH" || exit 1
 
 # Deploy the file to the Firebase App Tester service. The task is named after the flavor, e.g.
 # appDistributionUploadSingleEntryPointRelease.

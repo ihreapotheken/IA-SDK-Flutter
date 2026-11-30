@@ -95,6 +95,8 @@ class StartupSettingsSection extends StatelessWidget {
     return IaSection(
       title: 'Startup settings',
       children: [
+        if (ExampleStartupSettings.buildNativeBranch.isNotEmpty)
+          IaNotice('Native SDK branch: ${ExampleStartupSettings.buildNativeBranch}'),
         const IaHint(
           'The SDK reads these when it initializes. A change is saved and the app closes; it applies when the app is '
           'opened again.',
