@@ -154,6 +154,10 @@ Native SDK 2.10.0.
 
 ### Changed
 
+- **On iOS, `cardLink.launch` needs an initialized SDK.** CardLink only starts after `IaSdk.initialize` has run and
+  the SDK's prerequisites have finished, with a pharmacy selected in the SDK and an API key entitled to CardLink;
+  otherwise `IaCardLinkEvent.failedToInitialize` is sent. On iOS, `launch` no longer authenticates with `sdkApiKey`
+  and no longer uses `pharmacyId`; both are still required on Android.
 - **`IaUIConfiguration.supportsLiquidGlass` defaults to `true`**, so SDK screens use Liquid Glass on iOS 26 and later.
   Set it to `false` only if your iOS app is built with Xcode 26 and runs in compatibility mode
   (`UIDesignRequiresCompatibility` set to `true`). See [Appearance](docs/appearance.md).

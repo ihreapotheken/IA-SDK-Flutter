@@ -20,10 +20,16 @@ abstract class IaBaseCardLink extends IaBase {
 
   /// Launches the CardLink experience.
   ///
+  /// On iOS, CardLink only starts after `IaSdk.initialize` has run and the SDK's prerequisites have finished in the
+  /// current app session, with a pharmacy selected in the SDK and an API key entitled to CardLink. Otherwise
+  /// [IaCardLinkEvent.failedToInitialize] is sent, with the reason in [initializationErrorListener].
+  ///
   /// Parameters:
-  /// - [sdkApiKey]: The SDK API key for authentication (platform-specific).
+  /// - [sdkApiKey]: The SDK API key. Used for authentication on Android. On iOS, CardLink uses the API key
+  ///   `IaSdk` was initialized with, and this key is only set as the SDK's API key when none is set yet.
   /// - [flowType]: The type of CardLink flow to launch (main flow or saved cards).
-  /// - [pharmacyId]: The pharmacy identifier.
+  /// - [pharmacyId]: The pharmacy identifier. Only used on Android. On iOS, CardLink uses the pharmacy selected in
+  ///   the SDK, with `IaSdk.instance.pharmacy.setPharmacyId` or in Apofinder.
   /// - [consentStatus]: Initial consent status for the user.
   /// - [phoneNumber]: User's phone number.
   /// - [userId]: User identifier for card storage.

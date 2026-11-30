@@ -8,7 +8,6 @@ import IACardLink
 @MainActor
 class LaunchHandler {
     private var savedConfiguration: CardLinkConfiguration?
-    private var savedSdkApiKey: String?
     private let eventSender: CardLinkEventSender
     /// SDK-wide palette from before a launch with colors, restored when CardLink closes.
     private var paletteBeforeLaunch: IAColorPalette?
@@ -33,11 +32,6 @@ class LaunchHandler {
 
         guard let configuration = savedConfiguration else {
             result(FlutterError(code: "CONFIGURATION_ERROR", message: "Failed to create configuration", details: nil))
-            return
-        }
-
-        guard let sdkApiKey = args["sdkApiKey"] as? String else {
-            result(FlutterError(code: "MISSING_API_KEY", message: "SDK API key is required", details: nil))
             return
         }
 
@@ -67,7 +61,6 @@ class LaunchHandler {
                 self?.environmentBeforeLaunch = nil
                 self?.environmentSetByLaunch = nil
             }
-            CardLink.legacyAuthenticationKey = .init(value: sdkApiKey)
             // Set before starting, as the SDK can report a failed start before `start` returns.
             self?.isLaunchedFlowShown = true
             self?.isReopening = false
@@ -85,12 +78,10 @@ class LaunchHandler {
     }
 
     func reopenCardLink() {
-        guard let config = savedConfiguration,
-              let apiKey = savedSdkApiKey else {
+        guard let config = savedConfiguration else {
             return
         }
 
-        CardLink.legacyAuthenticationKey = .init(value: apiKey)
         Self.finishCardLink { [weak self] in
             // Looked up after CardLink is dismissed, so it isn't CardLink's own view controller.
             guard let rootViewController = Self.topPresentedViewController() else { return }
@@ -196,7 +187,6 @@ class LaunchHandler {
     private func setupConfigurationAndStyle(args: [String: Any]) {
         let configuration = CardLinkConfiguration(args: args)
         self.savedConfiguration = configuration
-        self.savedSdkApiKey = args["sdkApiKey"] as? String
 
         if let supportsLiquidGlass = args["supportsLiquidGlass"] as? Bool {
             IASDK.configuration.uiConfiguration.supportsLiquidGlass = supportsLiquidGlass
@@ -211,7 +201,6 @@ class LaunchHandler {
             IASDK.configuration.apiKey = sdkApiKey
         }
 
-        // @TODO: This should also be refactored, api key should not be passed in CardLink.launch. Same as above, refactor so IASDK.configuration.apiKey can be setup separately.
         if let appID = args["appId"] as? String, !appID.isEmpty {
             IASDK.configuration.appStoreID = appID
         }
