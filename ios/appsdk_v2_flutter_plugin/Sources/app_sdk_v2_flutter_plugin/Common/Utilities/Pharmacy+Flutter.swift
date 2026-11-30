@@ -100,7 +100,7 @@ extension IACore.Pharmacy {
     }
 }
 
-private extension IACore.Delivery {
+private extension IACore.Pharmacy.Delivery {
     var flutterMap: [String: Any] {
         [
             "standard": [
@@ -155,7 +155,7 @@ private extension IACore.Delivery {
     }
 }
 
-private extension IACore.StatusContent {
+private extension IACore.Pharmacy.StatusContent {
     var flutterMap: [String: Any] {
         [
             "label": nullable(label),
@@ -164,7 +164,7 @@ private extension IACore.StatusContent {
     }
 }
 
-private extension IACore.TimeOfDay {
+private extension IACore.Pharmacy.TimeOfDay {
     var flutterMap: [String: Any] {
         [
             "start": start,
@@ -173,7 +173,7 @@ private extension IACore.TimeOfDay {
     }
 }
 
-private extension IACore.DeliveryPrice {
+private extension IACore.Pharmacy.DeliveryPrice {
     var flutterMap: [String: Any] {
         [
             "cost": nullable(cost),
@@ -183,7 +183,7 @@ private extension IACore.DeliveryPrice {
     }
 }
 
-private extension IACore.DeliveryLimit {
+private extension IACore.Pharmacy.DeliveryLimit {
     var flutterMap: [String: Any] {
         [
             "zipCodes": zipCodes,
