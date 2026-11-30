@@ -10,6 +10,13 @@ name: Native SDK from branch
 #   wins). iOS: the plugin's SwiftPM manifests are pointed at the IA-SDK-dev-ios
 #   checkout, so the branch's Swift sources are compiled into the app.
 #
+# With `deploy: true` the demo app built against the branch SDK is delivered to
+# Firebase App Tester (Android) and TestFlight (iOS) via the same scripts as the
+# Demo App Deploy workflow, instead of only being verify-built. Deploy also needs
+# ANDROID_FIREBASE_DISTRIBUTION_SERVICE_CREDENTIALS, ANDROID_SIGNING_KEY_DATA_BASE64
+# and ANDROID_SIGNING_KEY_PROPERTIES; iOS signing + the App Store Connect key are
+# resident on the runner.
+#
 # Runs on the self-hosted macOS runner. Required repo secrets (set once via
 # scripts/ci/provision-secrets.sh): PAT, STRAPI_DEV_TOKEN, STRAPI_STAGING_TOKEN,
 # STRAPI_PROD_TOKEN, CARDLINK_CUSTOMER_KEY_{DEBUG,DEV,RELEASE},
@@ -37,6 +44,10 @@ on:
         description: 'Also build the example app to verify linkage'
         type: boolean
         default: true
+      deploy:
+        description: 'Deploy the demo app (built against the branch SDK) to Firebase App Tester (Android) & TestFlight (iOS) instead of only verifying'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -55,7 +66,8 @@ env:
 jobs:
   native-from-branch:
     runs-on: [self-hosted, macOS]
-    timeout-minutes: 60
+    # Deploy builds (Release archive + TestFlight upload) take longer than a verify build.
+    timeout-minutes: 90
     steps:
       - name: Checkout wrapper
         uses: actions/checkout@v4
@@ -114,7 +126,7 @@ jobs:
         run: bash scripts/ci/build-native.sh
 
       - name: Build example app (verify linkage)
-        if: ${{ github.event.inputs.build_example != 'false' }}
+        if: ${{ github.event.inputs.deploy != 'true' && github.event.inputs.build_example != 'false' }}
         env:
           APPSDK_ACCESS_KEY: ${{ secrets.APPSDK_ACCESS_KEY }}
         run: |
@@ -128,6 +140,31 @@ jobs:
             flutter config --enable-swift-package-manager
             ( cd example && flutter build ios --simulator --debug --flavor demo )
           fi
+
+      # Deploy the demo app built against the just-wired branch SDK, reusing the
+      # same scripts as the Demo App Deploy workflow (Firebase App Tester for
+      # Android, TestFlight for iOS). iOS signing + the App Store Connect key are
+      # resident on the self-hosted runner, as in Demo App Deploy.
+      - name: Deploy demo app (built against the branch SDK)
+        if: ${{ github.event.inputs.deploy == 'true' }}
+        env:
+          APPSDK_ACCESS_KEY: ${{ secrets.APPSDK_ACCESS_KEY }}
+          ANDROID_FIREBASE_DISTRIBUTION_SERVICE_CREDENTIALS: ${{ secrets.ANDROID_FIREBASE_DISTRIBUTION_SERVICE_CREDENTIALS }}
+          ANDROID_SIGNING_KEY_DATA_BASE64: ${{ secrets.ANDROID_SIGNING_KEY_DATA_BASE64 }}
+          ANDROID_SIGNING_KEY_PROPERTIES: ${{ secrets.ANDROID_SIGNING_KEY_PROPERTIES }}
+        run: |
+          set -euo pipefail
+          echo "APPSDK_ACCESS_KEY=${APPSDK_ACCESS_KEY}" > example/.secrets
+          if [ "$PLATFORM" = all ] || [ "$PLATFORM" = android ]; then
+            echo "$ANDROID_FIREBASE_DISTRIBUTION_SERVICE_CREDENTIALS" | base64 --decode > example/android/fb-distribution-service-credentials.json
+            echo "$ANDROID_SIGNING_KEY_DATA_BASE64" | base64 --decode > example/android/demo.jks
+            echo "$ANDROID_SIGNING_KEY_PROPERTIES" > example/android/key.properties
+          fi
+          case "$PLATFORM" in
+            all) sh scripts/deploy-demo.sh ;;
+            android) sh scripts/deploy-demo-android.sh ;;
+            ios) sh scripts/deploy-demo-ios.sh ;;
+          esac
 
       - name: Summary
         if: always()
@@ -147,3 +184,4 @@ jobs:
           python3 .claude/skills/connect-local-spm/scripts/ia_local_spm.py restore || true
           git checkout -- .env 2>/dev/null || true
           rm -f example/.secrets
+          rm -f example/android/demo.jks example/android/key.properties example/android/fb-distribution-service-credentials.json
