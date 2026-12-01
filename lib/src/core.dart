@@ -14,6 +14,7 @@ part 'common/views.dart';
 part 'config/_config.dart';
 part 'config/apofinder.dart';
 part 'config/card_link.dart';
+part 'config/color_palette.dart';
 part 'config/footer.dart';
 part 'config/initialization.dart';
 part 'config/qa.dart';
@@ -26,6 +27,7 @@ part 'models/request/clean_cache.dart';
 part 'models/request/set_enabled.dart';
 part 'models/request/set_user_address.dart';
 part 'models/request/mascot_illustrations.dart';
+part 'models/request/color_palette.dart';
 part 'models/response/analytics_names.dart';
 part 'models/response/initialization_state.dart';
 part 'models/response/log_message.dart';
@@ -562,6 +564,20 @@ class IaSdk {
       shouldShowMascotIllustrations: shouldShowMascotIllustrations,
     );
     return await _Methods.setShouldShowMascotIllustrations.invoke(arguments);
+  }
+
+  /// Sets the SDK-wide color palette, used by SDK screens shown afterwards, CardLink included.
+  ///
+  /// The palette replaces the current one as a whole: colors not set in [palette] use the SDK defaults.
+  ///
+  /// Call it after [initialize]. The theme fetched from the backend while the SDK initializes (see
+  /// [IaSdkConfiguration.shouldFetchThemeFromRemote]) replaces the palette.
+  ///
+  /// Note: Only supported on iOS.
+  ///
+  Future<void> setColorPalette(IaColorPalette palette) async {
+    final arguments = _RequestModelSetColorPalette(palette: palette);
+    return await _Methods.setColorPalette.invoke(arguments);
   }
 
   /// Clears cached SDK data for initialization and/or prerequisites.

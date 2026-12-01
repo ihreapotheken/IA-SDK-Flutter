@@ -3,6 +3,7 @@ import Foundation
 import Combine
 import IACore
 import IAIntegrations
+import SwiftUI
 import UIKit
 
 @MainActor
@@ -23,7 +24,6 @@ final class IASDKWrapper {
         
         // Configuration
         IASDK.setEnvironment(arguments.serverEnvironment.mappedToSDK())
-        NotificationCenter.default.post(name: IaClientDelegate.sdkEnvironmentWasSetNotification, object: nil)
         IASDK.configuration.apiKey = arguments.accessKey
         IASDK.configuration.clientID = arguments.clientId
         if let channelId = arguments.initialization.channelId {
@@ -242,6 +242,24 @@ final class IASDKWrapper {
         // Absent value keeps the SDK default rather than silently hiding the mascot.
         let shouldShow = args["shouldShowMascotIllustrations"] as? Bool ?? true
         IASDK.configuration.uiConfiguration.shouldShowMascotIllustrations = shouldShow
+        return nil
+    }
+
+    func setColorPalette(arguments: Any) async throws -> Any? {
+        let args = arguments as? [String: Any] ?? [:]
+        func color(_ key: String) -> Color? {
+            (args[key] as? Int).map { Color(argb: $0) }
+        }
+        Color.ia = IAColorPalette(
+            primary: color("primary"),
+            button: color("button"),
+            link: color("link"),
+            bottomNavigation: color("bottomNavigation"),
+            icon: color("icon"),
+            screenBackground: color("screenBackground"),
+            header: color("header"),
+            listItemDarkBackground: color("listItemDarkBackground")
+        )
         return nil
     }
 

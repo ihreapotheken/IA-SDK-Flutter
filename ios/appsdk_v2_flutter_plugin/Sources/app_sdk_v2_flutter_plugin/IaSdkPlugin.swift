@@ -118,6 +118,9 @@ final class IASDKPlugin {
             case FlutterCall.setShouldShowMascotIllustrations.name:
                 return try await iaSdkWrapper.setShouldShowMascotIllustrations(arguments: call.arguments)
 
+            case FlutterCall.setColorPalette.name:
+                return try await iaSdkWrapper.setColorPalette(arguments: call.arguments)
+
             case FlutterCall.clearPharmacyId.name:
                 return try await iaSdkWrapper.clearPharmacyId()
 

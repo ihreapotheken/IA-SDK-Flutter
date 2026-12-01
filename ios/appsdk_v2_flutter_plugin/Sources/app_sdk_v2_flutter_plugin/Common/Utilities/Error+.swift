@@ -50,6 +50,7 @@ extension Error {
         case .setUserDeliveryAddress: "SET_USER_DELIVERY_ADDRESS_ERROR"
         case .legacySetupAsCoreApp: "LEGACY_SETUP_AS_CORE_APP_ERROR"
         case .setShouldShowMascotIllustrations: "SET_SHOULD_SHOW_MASCOT_ILLUSTRATIONS_ERROR"
+        case .setColorPalette: "SET_COLOR_PALETTE_ERROR"
         case .clearPharmacyId: "CLEAR_PHARMACY_ID_ERROR"
         case .resetPrerequisites: "RESET_PREREQUISITES_ERROR"
         case .launchPrerequisiteFlow: "LAUNCH_PREREQUISITE_FLOW_ERROR"

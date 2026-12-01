@@ -15,8 +15,6 @@ class CardLinkViewStateData {
 
   IaCardLinkConsentStatus consentStatus = IaCardLinkConsentStatus.showConsent;
   bool saveCardEnabled = false;
-  bool includeCoreAppLogs = false;
-  bool usesCustomColors = false;
   bool isInvalidXmlDataMocked = false;
   IaCardLinkIllustrationColor illustrationColor = IaCardLinkIllustrationColor.red;
 
@@ -49,8 +47,6 @@ class CardLinkView extends StatefulWidget {
 }
 
 class _CardLinkViewState extends State<CardLinkView> {
-  static const _customColor = 0xFF2E7D32;
-
   final _data = CardLinkViewStateData();
   final List<StreamSubscription> _subscriptions = [];
 
@@ -104,24 +100,15 @@ class _CardLinkViewState extends State<CardLinkView> {
     final canCode = _data.canCodeController.text.trim();
     final cardName = _data.cardNameController.text.trim();
     await IaSdk.instance.cardLink.launch(
-      sdkApiKey: ExampleAppConfig.instance.accessKey,
       flowType: flowType,
-      pharmacyId: '2163',
       consentStatus: _data.consentStatus,
       phoneNumber: _data.phoneNumberController.text,
       userId: _data.userIdController.text,
       cardName: cardName.isNotEmpty ? cardName : null,
       canCode: canCode.isNotEmpty ? canCode : null,
       saveCardEnabled: _data.saveCardEnabled,
-      environment: null,
       finishAction: IaCardLinkFinishAction.uploadPrescriptions,
-      coreAppLogFileURL: _data.includeCoreAppLogs ? await FileUtils.createDemoCoreAppLogFile() : null,
-      supportsLiquidGlass: true,
       illustrationColor: _data.illustrationColor,
-      primaryColor: _data.usesCustomColors ? _customColor : null,
-      buttonsColor: _data.usesCustomColors ? _customColor : null,
-      textLinkColor: _data.usesCustomColors ? _customColor : null,
-      bottomNavigationColor: _data.usesCustomColors ? _customColor : null,
       isInvalidXmlDataMocked: _data.isInvalidXmlDataMocked,
     );
   }
@@ -131,7 +118,10 @@ class _CardLinkViewState extends State<CardLinkView> {
     final cardLink = IaSdk.instance.cardLink;
     return IaTabListView(
       children: [
-        IaNotice('CardLink runs against ${ExampleAppConfig.instance.serverEnvironment.name}, with pharmacy 2163.'),
+        IaNotice(
+          'CardLink runs against ${ExampleAppConfig.instance.serverEnvironment.name}, with the pharmacy selected in '
+          'the SDK.',
+        ),
         _PresetDataSection(
           data: _data,
           onChanged: () => setState(() {}),
@@ -160,18 +150,6 @@ class _CardLinkViewState extends State<CardLinkView> {
               title: 'Save card enabled',
               value: _data.saveCardEnabled,
               onChanged: (value) => setState(() => _data.saveCardEnabled = value),
-            ),
-            IaSwitchRow(
-              title: 'Include core app logs',
-              description: 'Attached to problem reports',
-              value: _data.includeCoreAppLogs,
-              onChanged: (value) => setState(() => _data.includeCoreAppLogs = value),
-            ),
-            IaSwitchRow(
-              title: 'Custom colors',
-              description: 'Green primary, button, link and navigation colors',
-              value: _data.usesCustomColors,
-              onChanged: (value) => setState(() => _data.usesCustomColors = value),
             ),
             IaSwitchRow(
               title: 'Mock invalid XML data',

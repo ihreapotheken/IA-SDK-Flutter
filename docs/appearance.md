@@ -124,6 +124,24 @@ UIScrollView.appearance().bounces = false
 **Note**: This method is not recommended as it will disable bouncing for all native scroll views inside your app,
 which might be unwanted behaviour.
 
+### Color Palette
+
+You can set the SDK-wide color palette after `initialize`. SDK screens shown afterwards use it, CardLink included:
+
+```dart
+await IaSdk.instance.setColorPalette(
+  const IaColorPalette(
+    primary: Color(0xFF2E7D32),
+    button: Color(0xFF2E7D32),
+    link: Color(0xFF2E7D32),
+    bottomNavigation: Color(0xFF2E7D32),
+  ),
+);
+```
+
+The palette replaces the current one as a whole: colors you don't set use the SDK defaults. Set it after `initialize`,
+because the [remote theme](#remote-theme) fetched while the SDK initializes replaces it.
+
 ### Changing Mascot Illustrations later
 
 You can change `shouldShowMascotIllustrations` after `initialize` with:

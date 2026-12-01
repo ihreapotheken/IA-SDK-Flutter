@@ -20,16 +20,16 @@ abstract class IaBaseCardLink extends IaBase {
 
   /// Launches the CardLink experience.
   ///
-  /// On iOS, CardLink only starts after `IaSdk.initialize` has run and the SDK's prerequisites have finished in the
-  /// current app session, with a pharmacy selected in the SDK and an API key entitled to CardLink. Otherwise
+  /// CardLink takes its configuration from the SDK: the API key, server environment, app store IDs, host app log
+  /// file and UI configuration passed to `IaSdk.initialize`, and the pharmacy selected in the SDK, with
+  /// `IaSdk.instance.pharmacy.setPharmacyId` or in Apofinder.
+  ///
+  /// CardLink only starts after `IaSdk.initialize` has run and the SDK's prerequisites have finished in the current
+  /// app session, with a pharmacy selected in the SDK and an API key entitled to CardLink. Otherwise
   /// [IaCardLinkEvent.failedToInitialize] is sent, with the reason in [initializationErrorListener].
   ///
   /// Parameters:
-  /// - [sdkApiKey]: The SDK API key. Used for authentication on Android. On iOS, CardLink uses the API key
-  ///   `IaSdk` was initialized with, and this key is only set as the SDK's API key when none is set yet.
   /// - [flowType]: The type of CardLink flow to launch (main flow or saved cards).
-  /// - [pharmacyId]: The pharmacy identifier. Only used on Android. On iOS, CardLink uses the pharmacy selected in
-  ///   the SDK, with `IaSdk.instance.pharmacy.setPharmacyId` or in Apofinder.
   /// - [consentStatus]: Initial consent status for the user.
   /// - [phoneNumber]: User's phone number.
   /// - [userId]: User identifier for card storage.
@@ -37,14 +37,6 @@ abstract class IaBaseCardLink extends IaBase {
   /// - [cardName]: Optional name of a saved card to start with, which must match the name of one of the user's
   ///   saved cards. Leave it `null` to scan a new card. On Android, a set name always starts with a saved card,
   ///   even when no saved card has that name, so CardLink skips the consent screen and never offers to save the card.
-  /// - [primaryColor]: Optional primary UI color (as integer ARGB value).
-  /// - [buttonsColor]: Optional buttons UI color (as integer ARGB value).
-  /// - [textLinkColor]: Optional text link UI color (as integer ARGB value).
-  /// - [bottomNavigationColor]: Optional bottom navigation UI color (as integer ARGB value).
-  ///   On iOS CardLink uses the SDK-wide color palette. Passing any of these colors replaces it until CardLink
-  ///   closes, with SDK defaults for the palette colors not passed. Without colors the palette stays unchanged.
-  /// - [environment]: Optional CardLink environment. When `null`, the environment `IaSdk` was initialized with
-  ///   is used. On iOS, passing it also switches the environment of the whole SDK.
   /// - [saveCardEnabled]: Optional flag to enable card saving. When `null`, card saving is off on Android and on on
   ///   iOS. CardLink only offers to save the scanned card when saving cards is also enabled in the CMS, and on
   ///   Android only when no [cardName] is passed.
@@ -53,39 +45,21 @@ abstract class IaBaseCardLink extends IaBase {
   ///   the SDK's prerequisites to have run in the current app session. On Android
   ///   the prescriptions are always only reported through [prescriptionsRedeemedListener], as with
   ///   [IaCardLinkFinishAction.sendRawPrescriptions]; they aren't added to the cart.
-  /// - [appId]: Optional application ID (maps to `applicationId` on Android and to the SDK-wide
-  ///   `IASDK.configuration.appStoreID` on iOS).
-  /// - [coreAppLogFileURL]: Optional file path (not a URL) to the host app's log file, which users can attach to
-  ///   problem reports. It replaces the host log file set with `IaSdkConfiguration.hostAppLogFilePath` or
-  ///   [setHostAppLogFilePath], on iOS for the problem reports of all SDK screens, and stays set after CardLink
-  ///   closes.
-  /// - [supportsLiquidGlass]: Optional flag to enable Liquid Glass UI style. Only used on iOS, where it also changes
-  ///   the setting for all SDK screens. When `null`, the setting from `IaSdk.initialize` is kept.
   /// - [illustrationColor]: Optional color of the CardLink illustrations (defaults to red). Only used on Android.
   /// - [isInvalidXmlDataMocked]: Optional QA flag that makes CardLink receive invalid prescription data, to test the
   ///   error handling. Not meant for production builds. Only used on Android, and only by a debug build of the
-  ///   Android CardLink module with a non-production [environment]; released SDK builds ignore it. On iOS use
+  ///   Android CardLink module with a non-production server environment; released SDK builds ignore it. On iOS use
   ///   [setMocks].
   ///
   Future<void> launch({
-    required String sdkApiKey,
     required IaCardLinkFlowType flowType,
-    required String pharmacyId,
     required IaCardLinkConsentStatus consentStatus,
     required String phoneNumber,
     required String userId,
     required IaCardLinkFinishAction finishAction,
     String? canCode,
     String? cardName,
-    int? primaryColor,
-    int? buttonsColor,
-    int? textLinkColor,
-    int? bottomNavigationColor,
-    IaCardLinkEnvironment? environment,
     bool? saveCardEnabled,
-    String? appId,
-    String? coreAppLogFileURL,
-    bool? supportsLiquidGlass,
     IaCardLinkIllustrationColor? illustrationColor,
     bool? isInvalidXmlDataMocked,
   });
@@ -94,9 +68,7 @@ abstract class IaBaseCardLink extends IaBase {
   ///
   Future<String?> getVersion();
 
-  /// Returns the current CardLink SDK environment.
-  ///
-  /// Before the first [launch], this is the environment `IaSdk` was initialized with.
+  /// Returns the current CardLink SDK environment, the server environment `IaSdk` was initialized with.
   ///
   Future<IaCardLinkEnvironment> getEnvironment();
 

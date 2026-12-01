@@ -108,6 +108,11 @@ enum FlutterCall: CaseIterable {
     case setShouldShowMascotIllustrations
 
     /**
+     * Sets the SDK-wide color palette.
+     */
+    case setColorPalette
+
+    /**
      * Clears the selected pharmacy identifier.
      */
     case clearPharmacyId
