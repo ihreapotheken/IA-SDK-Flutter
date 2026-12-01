@@ -89,9 +89,9 @@ Modules: `ia_cardlink`, `ia_ordering`, `ia_over_the_counter`, `ia_pharmacy`, `ia
   - `example/packages/demo/lib/src/e2e/` holds e2e code
   - Host apps: `example/ios/` (Runner Xcode project / workspace) and `example/android/`
 - **Other**
-  - Native SDK versions: `.env` sets `IOS_APPSDK_VERSION` and `ANDROID_APPSDK_VERSION`. `Package.swift`, the podspecs and `build.gradle` all read it.
+  - Native SDK versions: `.env` sets `IOS_APPSDK_VERSION` and `ANDROID_APPSDK_VERSION`. `Package.swift`, the podspecs and `build.gradle` all read it. The `native-sdk-update` skill (and the "Native SDK update (agent)" workflow, `native-sdk-update.yml`) moves them to a new native version.
   - Package definitions: root `pubspec.yaml`, plus a `pubspec.yaml` in `interface/` and in each module
   - Scripts: `scripts/` holds scripts for deploying the client and demo app, dev environment setup, docs generation and `info.sh`
-  - CI: `.github/workflows/` holds `demo_app_deploy.yml` and `generate_licenses.yml`
+  - CI: `.github/workflows/` holds `demo_app_deploy.yml`, `generate_licenses.yml`, `publish_docs.yml`, `native-from-branch.yml` (build the native SDKs from a branch) and `native-sdk-update.yml` (agent that moves the plugin to a new native version); `scripts/ci/` holds their scripts
   - Docs: `README.md`, `IMPORTANT.md`, `CHANGELOG.md`, and `licenses/` for third-party licenses
   - Claude instructions: `.claude/CLAUDE.md`
