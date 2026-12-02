@@ -63,12 +63,16 @@ struct IaCardLinkConfigurationArguments: Decodable {
 
 struct IaQaConfigurationArguments: Decodable {
     let showTestPharmaciesInApofinder: Bool
+    let alwaysRecheckLabTestStatus: Bool?
     let features: [String]?
 
     func mappedToSDK() -> Set<QAFeature> {
         var qaFeatures = Set((features ?? []).compactMap(Self.qaFeature(named:)))
         if showTestPharmaciesInApofinder {
             qaFeatures.insert(.showTestPharmaciesOnApofinder)
+        }
+        if alwaysRecheckLabTestStatus == true {
+            qaFeatures.insert(.alwaysRecheckLabTestStatus)
         }
         return qaFeatures
     }
@@ -86,6 +90,8 @@ struct IaQaConfigurationArguments: Decodable {
         case "showFailedScannedCodeInErrorMessage": .showFailedScannedCodeInErrorMessage
         case "enableFirstResponderLogging": .enableIAFirstResponderLogging
         case "showLabTestActivationCodeDetails": .showLabTestActivationCodeDetails
+        case "showLabTestStatusCheckButton": .showLabTestStatusCheckButton
+        case "alwaysShowCardLinkSavedCardsSearchBar": .alwaysShowCardLinkSavedCardsSearchBar
         default: nil
         }
     }
