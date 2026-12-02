@@ -19,7 +19,6 @@ import de.ihreapotheken.sdk.core.api.listener.TransferPrescriptionListener
 import de.ihreapotheken.sdk.core.domain.model.EnvironmentType
 import de.ihreapotheken.sdk.core.domain.session.PrerequisiteFlowConfiguration
 import de.ihreapotheken.sdk.integrations.api.analytics.ExperimentalIaAnalyticsApi
-import de.ihreapotheken.sdk.integrations.api.analytics.IaAnalyticsConsentStatus
 import de.ihreapotheken.sdk.core.domain.model.sdk.SdkEvent
 import de.ihreapotheken.sdk.core.api.listener.SdkEventListener
 import de.ihreapotheken.sdk.core.domain.model.prescription.ImagePrescription
@@ -1021,9 +1020,8 @@ internal class IaClientMethods(
             FlutterCall.resetAnalyticsConsent.name -> {
                 if (!requireInitialized(result)) return
                 respondSuspending(result) {
-                    // The Android SDK has no reset. Clearing the answer makes the legal screen ask again, as iOS's
-                    // resetAnalyticsConsent does.
-                    bindings.sdkModule.setAnalyticsConsentStatus(IaAnalyticsConsentStatus.NOT_ANSWERED)
+                    // Clears the user's analytics answer so the legal screen asks again, matching iOS.
+                    bindings.sdkModule.resetAnalyticsConsent()
                     null
                 }
             }
@@ -1151,6 +1149,7 @@ internal class IaClientMethods(
             showTestPharmaciesInApofinder = map["showTestPharmaciesInApofinder"] == true,
             maxScrollSpeed = (map["maxScrollSpeed"] as? Number)?.toFloat(),
             apofinderCustomPharmacyId = parseApofinderCustomPharmacyId(map["apofinderCustomPharmacyId"]),
+            alwaysRecheckLabTestStatus = map["alwaysRecheckLabTestStatus"] == true,
         )
     }
 

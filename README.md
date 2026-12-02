@@ -37,8 +37,8 @@ The library is supported on both of the major mobile operating systems, with con
 - Target SDK Version: `36`
 - Kotlin `2.1.0`
 - Gradle `8.12.3`
-- The inline components (`IaCartButton`, `IaProductGrid`) need the app's activity to be a `ComponentActivity`, such as
-  `FlutterFragmentActivity`.
+- The inline components (`IaCartButton`, `IaProductGrid`) and the screen widgets (e.g. `IaCartScreen`) need the app's
+  activity to be a `ComponentActivity`, such as `FlutterFragmentActivity`.
 
 ### iOS
 
@@ -142,55 +142,7 @@ dependencies:
 
 ### 3.3. iOS Project Setup
 
-Add the following keys to your `Info.plist` file. Location and camera are always required, NFC only with `ia_cardlink`:
-
-```xml
-<!-- Location permission - always required, used by Apofinder (part of the core package) -->
-<key>NSLocationWhenInUseUsageDescription</key>
-<string>Used to show pharmacies nearby.</string>
-
-<!-- Camera permission - always required, used by the Apofinder pharmacy code scanner, product scanner and prescription scanner -->
-<key>NSCameraUsageDescription</key>
-<string>Camera access is needed to scan pharmacy codes, products and prescriptions.</string>
-
-<!-- NFC permission - required for CardLink module -->
-<key>NFCReaderUsageDescription</key>
-<string>NFC is used to read your health insurance card for prescription redemption.</string>
-<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
-<array>
-    <string>D2760001448000</string>
-    <string>D27600014601</string>
-    <string>D27600014606</string>
-    <string>D27600000102</string>
-    <string>A000000167455349474E</string>
-    <string>D27600006601</string>
-    <string>D27600014602</string>
-    <string>E828BD080FA000000167455349474E</string>
-    <string>E828BD080FD27600006601</string>
-    <string>D27600014603</string>
-</array>
-```
-
-| Permission | Key | Required For | Purpose |
-|------------|-----|--------------|---------|
-| Location (When In Use) | `NSLocationWhenInUseUsageDescription` | Always (Apofinder, core package) | Find nearby pharmacies and get directions |
-| Camera | `NSCameraUsageDescription` | Always (Apofinder, `ia_over_the_counter`, `ia_prescription`) | Scan pharmacy codes, products and prescriptions |
-| NFC | `NFCReaderUsageDescription` | CardLink module | Read health insurance cards via NFC for prescription redemption |
-
-**Note:** The `com.apple.developer.nfc.readersession.iso7816.select-identifiers` key with the listed AIDs is required for CardLink to communicate with German health insurance cards (eGK) and related secure messaging protocols.
-
-CardLink also needs the following in the Runner target:
-- **NFC capability**: Add the "Near Field Communication Tag Reading" capability in the target's **Signing & Capabilities**.
-  Make sure the reader session formats in the Runner's `.entitlements` file include `TAG`:
-  ```xml
-  <key>com.apple.developer.nfc.readersession.formats</key>
-  <array>
-      <string>TAG</string>
-  </array>
-  ```
-- **Localization**: Add the
-  [`LocalizableNFC.xcstrings`](https://github.com/ihreapotheken/IA-SDK-iOS/blob/main/Docs/resources/LocalizableNFC.xcstrings)
-  file with the strings shown during NFC scanning.
+See [iOS Project Setup](https://github.com/ihreapotheken/IA-SDK-iOS/blob/main/Docs/iOSProjectSetup.md).
 
 ### 3.4. Plugin usage
 
@@ -270,7 +222,13 @@ await IaSdk.instance.initialize(
 [Prescription Scanner Screen](docs/screens/prescription_scanner_screen.md)  
 [Redeem Prescription Screen](docs/screens/redeem_prescription_screen.md)
 
-## 6. Example projects
+## 6. Components
+
+[How to use components](docs/components/how_to_use_components.md)  
+[IaProductGrid](docs/components/product_grid.md)  
+[IaCartButton](docs/components/cart_button.md)
+
+## 7. Example projects
 
 The [example app](example) has two flavors:
 - **demo** (default): Internal demo app, used for testing all features of the plugin.
@@ -279,7 +237,7 @@ The [example app](example) has two flavors:
 
 To run them with your own API key, Client ID and app identifier, see [Environment Setup](example/README.md#environment-setup) in the example app README.
 
-## 7. Legal
+## 8. Legal
 
 Legal documents, the same for all platforms:
 - [Legal Musterformulierungen](legal/Legal_Musterformulierungen.docx)
@@ -290,12 +248,12 @@ Third-party licenses:
 - [iOS SDK](https://github.com/ihreapotheken/IA-SDK-iOS/blob/main/licenses.html)
 - [Android SDK](https://github.com/ihreapotheken/IA-SDK-Android/blob/main/app/licenses/licenses.html)
 
-## 8. Usage and Testing FAQ
+## 9. Usage and Testing FAQ
 
 For information on server environments, testing credentials, access requirements, and bug reporting guidelines,
 see the [Usage and Testing documentation](https://ihreapotheken.github.io/docs/appsdk/common/usage-and-testing).
 
-## 9. Demo App Deployment (Internal)
+## 10. Demo App Deployment (Internal)
 
 ---
 
@@ -327,7 +285,7 @@ launcher name tells them apart.
 On GitHub, run the Demo App Deploy workflow and choose the platform and the flavor. A pushed tag deploys the `demo`
 flavor to both platforms.
 
-## 10. API Reference Deployment (Internal)
+## 11. API Reference Deployment (Internal)
 
 ---
 

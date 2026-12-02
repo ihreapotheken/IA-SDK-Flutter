@@ -1,12 +1,29 @@
 ## Unreleased
 
-Native SDK 2.10.0.
+Native SDK 2.11.0.
 
 ### Added
 
+- `IaSdkConfigurationQa.alwaysRecheckLabTestStatus`: re-checks every undecided lab test status whenever a lab test
+  list opens, ignoring the re-check interval, on both platforms.
+- `IaSdkQaFeature`: `showLabTestStatusCheckButton` and `alwaysShowCardLinkSavedCardsSearchBar`, iOS QA tools of native
+  SDK 2.11.0.
+- `getPharmacy` (iOS): `IaModelPharmacy.data` has `medicalSupplyPartner`, the medical supply store (Sanitätshaus)
+  the pharmacy recommends (`id`, `name`, `street`, `postcode`, `city`, `distance` in meters, `latitude`,
+  `longitude`; `null` when none is set), and `allowsMedicalAid` and `isAddressRequired` in
+  `appointmentBookingServices`.
 - `IaSdkConfiguration.apofinder`: Apofinder can show "Versand" instead of "Botendienst" as its delivery quick filter,
   and preselect it (`IaSdkConfigurationApofinder`). "Versand" needs `isPickupLockerAndCourierShippingEnabled`. See
   [Apofinder Screen](docs/screens/apofinder_screen.md).
+- Screen widgets, to embed an SDK screen without its `IaSdkPlatformView` `viewId` string: `IaStartScreen` and
+  `IaApofinderScreen` in the core package, `IaProductSearchScreen` in `ia_over_the_counter`, `IaCartScreen` in
+  `ia_ordering`, `IaPharmacyScreen` in `ia_pharmacy` and `IaRedeemPrescriptionScreen` in `ia_prescription`, on the
+  common base class `IaSdkScreenView`. `IaApofinderScreen(isCancellable:)` and
+  `IaProductSearchScreen(focusesOnAppear:)` take the options of the launch methods, only used on iOS as there. See
+  [Presentation](docs/presentation.md).
+- Android: `embedStyle` and `onDismiss` of embedded SDK screens. An embed style shows a back button, also for
+  `IaSdkScreenEmbedStyle.presentation`, as the Android SDK has no close button. `onDismiss` is called for it, and when
+  the SDK ends its flow in another way.
 - Native APIs that weren't proxied yet, on both platforms where the native SDKs have them. Members only one native
   SDK has are documented as "Only supported on iOS/Android"; calling such a method on the other platform throws a
   `MissingPluginException`. See the doc comments of `IaSdk` and the module classes.
@@ -77,14 +94,27 @@ Native SDK 2.10.0.
 - Example app: the CardLink tab sent its card name with every launch. On Android a card name starts CardLink with
   that saved card, so the tab's "Save Card Enabled" switch never brought up the option to save the card. The name is
   now only sent when filled in, and the `cardName` docs say it selects a saved card.
+- Example app: the Android build failed with Flutter 3.50, which needs AGP 9. The example now uses AGP 9.3.1, Kotlin
+  2.4.20 and Gradle 9.5.0, and still builds with Flutter 3.44. Its `.secrets` and `.env` assets are kept in the APK,
+  which AGP 9 left out by default, so the app no longer hangs on the launch screen.
 - Module callbacks no longer pile up when a module is created more than once.
 - `ia_cardlink` declares its `ia_interface` dependency.
 - iOS: `launchApofinder` didn't report the selected pharmacy through `onApofinderDidChangePharmacy` and didn't close.
 - iOS: `resetPrerequisites`, `resetLegalDisclaimer`, `setIsOnboardingShown` and `clearPharmacyId` only took effect
   after an app restart.
-- Android: inline components crashed in apps using `FlutterActivity`. They now fail with an error instead, see
-  Changed.
+- Android: inline components and embedded SDK screens crashed in apps using `FlutterActivity`. They now fail with an
+  error instead, see Changed.
+- Apofinder embedded with `IaSdkPlatformView` didn't report the selected pharmacy through
+  `onApofinderDidChangePharmacy`. On Android it also didn't call `onDismiss` after a selection.
+- iOS: inline components weren't in the view controller hierarchy, so UIKit didn't pass them appearance callbacks
+  or trait changes. They're now added like embedded SDK screens, and lay out without the safe area, which Flutter
+  handles.
 - Inline components failed to lay out without a width limit, for example in a `Row` or `AppBar.actions`.
+- Android: inline components didn't grow when their content did. A product grid that was empty while it loaded
+  stayed collapsed, and the cart button stayed 40 dp tall instead of 56 dp. A component with a height set by the app,
+  for example with a `SizedBox`, is laid out within it.
+- Inline components and embedded SDK screens were recreated when they scrolled back into view in a lazy list, page
+  view or tab view, which stalled scrolling and reloaded their data. They're now kept alive.
 - iOS: an empty product grid kept its loading height, and components took an endless height while the SDK showed
   its loading or error view.
 - Android: the `IaCartButton` without `onTap` opened the cart without asking `onSdkWillNavigateToTarget`.
@@ -132,6 +162,9 @@ Native SDK 2.10.0.
 
 ### Changed
 
+- **`IaUIConfiguration.supportsLiquidGlass` defaults to `true`**, so SDK screens use Liquid Glass on iOS 26 and later.
+  Set it to `false` only if your iOS app is built with Xcode 26 and runs in compatibility mode
+  (`UIDesignRequiresCompatibility` set to `true`). See [Appearance](docs/appearance.md).
 - **`IaSdkNavigationTarget`, `IaCardLinkEvent` and `IaProductDisplayType` have new values.** Exhaustive `switch`
   statements over them need the new cases.
 - **The `IaBase*` interfaces have new abstract members**, and `getCartDetails`, `launchProductSearchRoute`,
@@ -165,7 +198,8 @@ Native SDK 2.10.0.
 - **`exportLogs` returns a non-null path** and fails when the logs can't be exported.
 - **CardLink error codes name the failed method on both platforms**, for example `GET_SAVED_CARDS_ERROR`, instead of
   `STORAGE_ERROR`, `ENCODING_ERROR` or `JSON_ERROR`.
-- **Android inline components need a `ComponentActivity`**, such as `FlutterFragmentActivity`, as the app's activity.
+- **Android inline components and embedded SDK screens need a `ComponentActivity`**, such as
+  `FlutterFragmentActivity`, as the app's activity.
 - **Android:**
   - `onSdkBackAction` is asked before any SDK screen closes, except through `finishAllActivities`.
   - Calls that need an initialized SDK fail before `initialize`: the address setters, `setGuestUserData`, `logout`,

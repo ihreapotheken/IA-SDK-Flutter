@@ -13,8 +13,11 @@ extension IACore.Pharmacy {
                     "allowsDisplayToCustomers": $0.allowsDisplayToCustomers,
                     "allowsVaccination": $0.allowsVaccination,
                     "allowsPdl": $0.allowsPdl,
+                    "allowsMedicalAid": $0.allowsMedicalAid,
+                    "isAddressRequired": $0.isAddressRequired,
                 ]
             }),
+            "medicalSupplyPartner": nullable(medicalSupplyPartner.map(\.flutterMap)),
             "pharmacyAdditionalName": nullable(pharmacyAdditionalName),
             "additionalInformation": [
                 "apodeId": additionalInformation.apodeId,
@@ -100,7 +103,7 @@ extension IACore.Pharmacy {
     }
 }
 
-private extension IACore.Delivery {
+private extension IACore.Pharmacy.Delivery {
     var flutterMap: [String: Any] {
         [
             "standard": [
@@ -155,7 +158,7 @@ private extension IACore.Delivery {
     }
 }
 
-private extension IACore.StatusContent {
+private extension IACore.Pharmacy.StatusContent {
     var flutterMap: [String: Any] {
         [
             "label": nullable(label),
@@ -164,7 +167,7 @@ private extension IACore.StatusContent {
     }
 }
 
-private extension IACore.TimeOfDay {
+private extension IACore.Pharmacy.TimeOfDay {
     var flutterMap: [String: Any] {
         [
             "start": start,
@@ -173,7 +176,7 @@ private extension IACore.TimeOfDay {
     }
 }
 
-private extension IACore.DeliveryPrice {
+private extension IACore.Pharmacy.DeliveryPrice {
     var flutterMap: [String: Any] {
         [
             "cost": nullable(cost),
@@ -183,12 +186,27 @@ private extension IACore.DeliveryPrice {
     }
 }
 
-private extension IACore.DeliveryLimit {
+private extension IACore.Pharmacy.DeliveryLimit {
     var flutterMap: [String: Any] {
         [
             "zipCodes": zipCodes,
             "airDistance": nullable(airDistance),
             "streetDistance": nullable(streetDistance),
+        ]
+    }
+}
+
+private extension IACore.MedicalSupplyPartner {
+    var flutterMap: [String: Any] {
+        [
+            "id": id,
+            "name": name,
+            "street": nullable(street),
+            "postcode": nullable(postcode),
+            "city": nullable(city),
+            "distance": nullable(distance),
+            "latitude": nullable(coordinate?.latitude),
+            "longitude": nullable(coordinate?.longitude),
         ]
     }
 }
