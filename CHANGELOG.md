@@ -1,8 +1,17 @@
 ## Unreleased
 
-Native SDK 2.10.0.
+Native SDK 2.11.0.
 
 ### Added
+
+- `IaSdkConfigurationQa.alwaysRecheckLabTestStatus`: re-checks every undecided lab test status whenever a lab test
+  list opens, ignoring the re-check interval, on both platforms (native SDK 2.11.0).
+- `IaSdkQaFeature`: `showLabTestStatusCheckButton` and `alwaysShowCardLinkSavedCardsSearchBar`, the iOS QA features of
+  native SDK 2.11.0.
+- `getPharmacy` (iOS): `IaModelPharmacy.data` has the native SDK 2.11.0 fields `medicalSupplyPartner` (the medical
+  supply store the pharmacy recommends: `id`, `name`, `street`, `postcode`, `city`, `distance` in meters, `latitude`,
+  `longitude`; `null` when none is set) and, in `appointmentBookingServices`, `allowsMedicalAid` and
+  `isAddressRequired`.
 
 - `IaSdkConfiguration.apofinder`: Apofinder can show "Versand" instead of "Botendienst" as its delivery quick filter,
   and preselect it (`IaSdkConfigurationApofinder`). "Versand" needs `isPickupLockerAndCourierShippingEnabled`. See
