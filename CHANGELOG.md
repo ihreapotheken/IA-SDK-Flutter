@@ -12,7 +12,6 @@ Native SDK 2.11.0.
   supply store the pharmacy recommends: `id`, `name`, `street`, `postcode`, `city`, `distance` in meters, `latitude`,
   `longitude`; `null` when none is set) and, in `appointmentBookingServices`, `allowsMedicalAid` and
   `isAddressRequired`.
-
 - `IaSdkConfiguration.apofinder`: Apofinder can show "Versand" instead of "Botendienst" as its delivery quick filter,
   and preselect it (`IaSdkConfigurationApofinder`). "Versand" needs `isPickupLockerAndCourierShippingEnabled`. See
   [Apofinder Screen](docs/screens/apofinder_screen.md).
