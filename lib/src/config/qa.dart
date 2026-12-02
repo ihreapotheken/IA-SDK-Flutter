@@ -10,6 +10,7 @@ class IaSdkConfigurationQa {
   ///
   const IaSdkConfigurationQa({
     this.showTestPharmaciesInApofinder = false,
+    this.alwaysRecheckLabTestStatus = false,
     this.features = const {},
     this.apofinderCustomPharmacyId,
     this.maxScrollSpeed,
@@ -24,6 +25,11 @@ class IaSdkConfigurationQa {
   /// Whether Apofinder also lists test pharmacies.
   ///
   final bool showTestPharmaciesInApofinder;
+
+  /// Whether every undecided lab test status is re-checked whenever a lab test list opens, ignoring the re-check
+  /// interval. Final statuses are never re-checked.
+  ///
+  final bool alwaysRecheckLabTestStatus;
 
   /// Additional QA tools to turn on.
   ///
@@ -67,6 +73,7 @@ class IaSdkConfigurationQa {
   Map<String, dynamic> toJson() {
     return {
       'showTestPharmaciesInApofinder': showTestPharmaciesInApofinder,
+      'alwaysRecheckLabTestStatus': alwaysRecheckLabTestStatus,
       'features': features.map((feature) => feature.name).toList(),
       'apofinderCustomPharmacyId': apofinderCustomPharmacyId,
       'maxScrollSpeed': maxScrollSpeed,
@@ -126,6 +133,14 @@ enum IaSdkQaFeature {
   /// Shows lab test activation code details.
   ///
   showLabTestActivationCodeDetails,
+
+  /// Shows a button on the lab tests screen that opens the status of any lab test by its activation code.
+  ///
+  showLabTestStatusCheckButton,
+
+  /// Always shows the search bar on the CardLink saved cards list, not only from 10 cards on.
+  ///
+  alwaysShowCardLinkSavedCardsSearchBar,
 }
 
 /// Mocked SDK features of the pharmacy, see [IaSdkConfigurationQa.mockSdkFeatures].

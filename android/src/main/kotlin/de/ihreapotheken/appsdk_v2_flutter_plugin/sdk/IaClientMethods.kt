@@ -1149,6 +1149,7 @@ internal class IaClientMethods(
             showTestPharmaciesInApofinder = map["showTestPharmaciesInApofinder"] == true,
             maxScrollSpeed = (map["maxScrollSpeed"] as? Number)?.toFloat(),
             apofinderCustomPharmacyId = parseApofinderCustomPharmacyId(map["apofinderCustomPharmacyId"]),
+            alwaysRecheckLabTestStatus = map["alwaysRecheckLabTestStatus"] == true,
         )
     }
 
