@@ -1,9 +1,16 @@
 ## Unreleased
 
-Native SDK 2.10.0.
+Native SDK 2.11.0.
 
 ### Added
 
+- `getPharmacy` (iOS): `IaModelPharmacy.data` has the native SDK 2.11.0 fields `medicalSupplyPartner` (the medical
+  supply store the pharmacy recommends: `id`, `name`, `street`, `postcode`, `city`, `distance` in meters, `latitude`,
+  `longitude`; `null` when none is set) and, in `appointmentBookingServices`, `allowsMedicalAid` and
+  `isAddressRequired`.
+- `IaSdkQaFeature`: `showLabTestStatusCheckButton`, `alwaysRecheckLabTestStatus` and
+  `alwaysShowCardLinkSavedCardsSearchBar`, the QA features of native SDK 2.11.0. `alwaysRecheckLabTestStatus` is also
+  used on Android.
 - `IaSdkConfiguration.apofinder`: Apofinder can show "Versand" instead of "Botendienst" as its delivery quick filter,
   and preselect it (`IaSdkConfigurationApofinder`). "Versand" needs `isPickupLockerAndCourierShippingEnabled`. See
   [Apofinder Screen](docs/screens/apofinder_screen.md).
