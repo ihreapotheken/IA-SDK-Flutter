@@ -74,6 +74,11 @@ In CI (`NATIVE_SDK_UPDATE_CI=1`) the workflow has already done steps 1–3 and e
      on both platforms where the native SDKs have it. A member only one SDK has is
      documented as "Only supported on iOS/Android".
    - New fields of models the plugin maps (e.g. `Pharmacy+Flutter.swift`) go into the map.
+   - QA options (`IaSdkConfigurationQa`) follow the existing pattern, the same in every wrapper:
+     an option both native SDKs have (an iOS `QAFeature` case and an Android `QaConfiguration`
+     field) is a `bool` field mapped to both, like `showTestPharmaciesInApofinder`. An iOS-only
+     `QAFeature` case is an `IaSdkQaFeature` value (the iOS-only `features` set). An
+     Android-only `QaConfiguration` field is its own field, noted "Only used on Android".
    - Update docs under `docs/` for any changed behavior.
 6. **Build the example app on both platforms** and fix until both pass:
    - `cd example && flutter pub get && flutter build apk --debug --flavor demo`
