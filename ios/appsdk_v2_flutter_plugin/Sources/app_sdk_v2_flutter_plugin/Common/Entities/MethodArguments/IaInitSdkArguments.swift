@@ -86,6 +86,9 @@ struct IaQaConfigurationArguments: Decodable {
         case "showFailedScannedCodeInErrorMessage": .showFailedScannedCodeInErrorMessage
         case "enableFirstResponderLogging": .enableIAFirstResponderLogging
         case "showLabTestActivationCodeDetails": .showLabTestActivationCodeDetails
+        case "showLabTestStatusCheckButton": .showLabTestStatusCheckButton
+        case "alwaysRecheckLabTestStatus": .alwaysRecheckLabTestStatus
+        case "alwaysShowCardLinkSavedCardsSearchBar": .alwaysShowCardLinkSavedCardsSearchBar
         default: nil
         }
     }

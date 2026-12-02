@@ -1149,6 +1149,8 @@ internal class IaClientMethods(
             showTestPharmaciesInApofinder = map["showTestPharmaciesInApofinder"] == true,
             maxScrollSpeed = (map["maxScrollSpeed"] as? Number)?.toFloat(),
             apofinderCustomPharmacyId = parseApofinderCustomPharmacyId(map["apofinderCustomPharmacyId"]),
+            // The only QA feature of the Dart features set (iOS QAFeature) that Android has too.
+            alwaysRecheckLabTestStatus = (map["features"] as? List<*>)?.contains("alwaysRecheckLabTestStatus") == true,
         )
     }
 

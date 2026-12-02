@@ -27,7 +27,7 @@ class IaSdkConfigurationQa {
 
   /// Additional QA tools to turn on.
   ///
-  /// Note: Only used on iOS.
+  /// Note: Only used on iOS, except for [IaSdkQaFeature.alwaysRecheckLabTestStatus], which Android also supports.
   ///
   final Set<IaSdkQaFeature> features;
 
@@ -126,6 +126,22 @@ enum IaSdkQaFeature {
   /// Shows lab test activation code details.
   ///
   showLabTestActivationCodeDetails,
+
+  /// Adds a button to the lab tests screen that opens the results of any lab test by its activation code and birth
+  /// date.
+  ///
+  showLabTestStatusCheckButton,
+
+  /// Re-checks every undecided lab test status whenever a lab test list opens, ignoring the re-check interval.
+  /// Final statuses (results ready, sample not usable) are never re-checked.
+  ///
+  /// Note: Also used on Android.
+  ///
+  alwaysRecheckLabTestStatus,
+
+  /// Always shows the search bar on the CardLink saved cards list, not only with more than 10 cards.
+  ///
+  alwaysShowCardLinkSavedCardsSearchBar,
 }
 
 /// Mocked SDK features of the pharmacy, see [IaSdkConfigurationQa.mockSdkFeatures].
