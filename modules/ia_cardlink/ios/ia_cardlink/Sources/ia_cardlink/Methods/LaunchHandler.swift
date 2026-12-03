@@ -9,15 +9,6 @@ import IACardLink
 class LaunchHandler {
     private var savedConfiguration: CardLinkConfiguration?
     private let eventSender: CardLinkEventSender
-    /// SDK-wide palette from before a launch with colors, restored when CardLink closes.
-    private var paletteBeforeLaunch: IAColorPalette?
-    /// The palette the launch set. When the SDK replaced it meanwhile, with the remote theme of an initialization
-    /// that finished, the SDK's palette is kept.
-    private var paletteSetByLaunch: IAColorPalette?
-    /// SDK-wide environment from before a launch with an environment, restored by a launch without one.
-    private var environmentBeforeLaunch: EnvironmentID?
-    /// The environment the launch set. When `IaSdk.initialize` set another one meanwhile, that one is kept.
-    private var environmentSetByLaunch: EnvironmentID?
     /// Whether a CardLink flow launched from Flutter is shown, so its closing is reported once.
     private var isLaunchedFlowShown = false
     /// Whether the launched flow continues from the saved cards screen into the scan flow.
@@ -28,39 +19,18 @@ class LaunchHandler {
     }
 
     func handle(args: [String: Any], result: @escaping FlutterResult) {
-        setupConfigurationAndStyle(args: args)
-
-        guard let configuration = savedConfiguration else {
-            result(FlutterError(code: "CONFIGURATION_ERROR", message: "Failed to create configuration", details: nil))
-            return
-        }
+        let configuration = CardLinkConfiguration(args: args)
+        savedConfiguration = configuration
 
         let flowTypeString = args["flowType"] as? String ?? "launchCardLinkSdk"
         let flowType: CardlinkFlowType = flowTypeString == "launchCardLinkCards" ? .startSavedCards : .startCardlink
 
         DispatchQueue.main.async { [weak self] in
             guard let rootViewController = Self.topPresentedViewController() else {
-                self?.restorePalette()
                 result(FlutterError(code: "NO_VIEW_CONTROLLER", message: "Could not find root view controller", details: nil))
                 return
             }
 
-            // @TODO high: This is just for core app, remove it after it starts using SDK initialization.
-            if let environmentString = args["environment"] as? String {
-                let environment: EnvironmentID = environmentString == "PRODUCTION" ? .prod : .staging
-                if self?.environmentBeforeLaunch == nil || IASDK.getEnvironment() != self?.environmentSetByLaunch {
-                    self?.environmentBeforeLaunch = IASDK.getEnvironment()
-                }
-                IASDK.setEnvironment(environment)
-                self?.environmentSetByLaunch = environment
-            } else if let environmentBeforeLaunch = self?.environmentBeforeLaunch {
-                // The environment IaSdk was initialized with, as on Android, unless initialize set it since.
-                if IASDK.getEnvironment() == self?.environmentSetByLaunch {
-                    IASDK.setEnvironment(environmentBeforeLaunch)
-                }
-                self?.environmentBeforeLaunch = nil
-                self?.environmentSetByLaunch = nil
-            }
             // Set before starting, as the SDK can report a failed start before `start` returns.
             self?.isLaunchedFlowShown = true
             self?.isReopening = false
@@ -100,21 +70,14 @@ class LaunchHandler {
         }
     }
 
-    /// Keeps the environment `IaSdk.initialize` set for launches without an environment.
-    func handleEnvironmentSetByInitialize() {
-        environmentBeforeLaunch = nil
-        environmentSetByLaunch = nil
-    }
-
     func handleClosedWithSdkScreens() {
         Self.finishCardLink { [weak self] in
             self?.reportClosed()
         }
     }
 
-    /// Reports `willExit` for a closed launched flow, once, and restores the palette.
+    /// Reports `willExit` for a closed launched flow, once.
     private func reportClosed() {
-        restorePalette()
         guard isLaunchedFlowShown else { return }
         isLaunchedFlowShown = false
         eventSender.sendEvent(.willExit)
@@ -158,22 +121,6 @@ class LaunchHandler {
         return false
     }
 
-    private func restorePalette() {
-        guard let paletteBeforeLaunch else { return }
-        if let paletteSetByLaunch, Self.isSamePalette(Color.ia, paletteSetByLaunch) {
-            Color.ia = paletteBeforeLaunch
-        }
-        self.paletteBeforeLaunch = nil
-        self.paletteSetByLaunch = nil
-    }
-
-    /// Compares the colors a launch sets, which tell its palette apart from the SDK's.
-    private static func isSamePalette(_ palette: IAColorPalette, _ otherPalette: IAColorPalette) -> Bool {
-        palette.primary == otherPalette.primary
-            && palette.link == otherPalette.link
-            && palette.bottomNavigation == otherPalette.bottomNavigation
-    }
-
     /// The view controller CardLink is presented on. A view controller that already presents one can't present
     /// another, so this is the top-most presented one, for example an SDK screen shown on top of the app.
     private static func topPresentedViewController() -> UIViewController? {
@@ -184,49 +131,6 @@ class LaunchHandler {
         return viewController
     }
 
-    private func setupConfigurationAndStyle(args: [String: Any]) {
-        let configuration = CardLinkConfiguration(args: args)
-        self.savedConfiguration = configuration
-
-        if let supportsLiquidGlass = args["supportsLiquidGlass"] as? Bool {
-            IASDK.configuration.uiConfiguration.supportsLiquidGlass = supportsLiquidGlass
-        }
-        
-        // @TODO: coreAppLogFileURL is used only by Core app. This should be refactored so IASDK.configuration can be setup separately from flutter, not when launching cardlink.
-        if let coreAppLogFileURL = args["coreAppLogFileURL"] as? String, !coreAppLogFileURL.isEmpty {
-            IASDK.configuration.hostAppLogFileURL = URL(fileURLWithPath: coreAppLogFileURL);
-        }
-        // @TODO: This should also be refactored, api key should not be passed in CardLink.launch. Same as above, refactor so IASDK.configuration.apiKey can be setup separately.
-        if let sdkApiKey = args["sdkApiKey"] as? String, !sdkApiKey.isEmpty, IASDK.configuration.apiKey.isEmpty {
-            IASDK.configuration.apiKey = sdkApiKey
-        }
-
-        if let appID = args["appId"] as? String, !appID.isEmpty {
-            IASDK.configuration.appStoreID = appID
-        }
-
-        let primaryColor = UIColor(argb: args["primaryColor"] as? Int)
-        let buttonsColor = UIColor(argb: args["buttonsColor"] as? Int)
-        let textLinkColor = UIColor(argb: args["textLinkColor"] as? Int)
-        let bottomNavigationColor = UIColor(argb: args["bottomNavigationColor"] as? Int)
-
-        // CardLink uses the SDK-wide palette, so it's only replaced when colors are passed, and restored when
-        // CardLink closes. Palette colors that aren't passed use the SDK defaults meanwhile.
-        guard primaryColor != nil || buttonsColor != nil || textLinkColor != nil || bottomNavigationColor != nil else {
-            return
-        }
-        if paletteBeforeLaunch == nil {
-            paletteBeforeLaunch = Color.ia
-        }
-        let palette = IAColorPalette(
-            primary: primaryColor.map { .init($0) },
-            button: buttonsColor.map { .init($0) },
-            link: textLinkColor.map { .init($0) },
-            bottomNavigation: bottomNavigationColor.map { .init($0) }
-        )
-        Color.ia = palette
-        paletteSetByLaunch = palette
-    }
 
     /// Reports an action of a CardLink flow the SDK started itself, for example from the redeem prescription screen.
     /// The SDK closes and reopens those flows itself, so their closing isn't reported. It only closes CardLink for the
@@ -297,7 +201,6 @@ class LaunchHandler {
             } else {
                 // CardLink wasn't shown.
                 isLaunchedFlowShown = false
-                restorePalette()
             }
         case .trackEvent(let event):
             eventSender.sendAnalyticsEvent(event: event)

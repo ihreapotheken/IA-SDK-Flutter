@@ -4,6 +4,8 @@ Native SDK 2.10.0.
 
 ### Added
 
+- `IaSdk.setColorPalette` (iOS only): sets the SDK-wide color palette (`IaColorPalette`), used by SDK screens and
+  CardLink, in place of the colors `cardLink.launch` took. See [Appearance](docs/appearance.md#color-palette).
 - `IaSdkConfiguration.apofinder`: Apofinder can show "Versand" instead of "Botendienst" as its delivery quick filter,
   and preselect it (`IaSdkConfigurationApofinder`). "Versand" needs `isPickupLockerAndCourierShippingEnabled`. See
   [Apofinder Screen](docs/screens/apofinder_screen.md).
@@ -154,10 +156,13 @@ Native SDK 2.10.0.
 
 ### Changed
 
-- **On iOS, `cardLink.launch` needs an initialized SDK.** CardLink only starts after `IaSdk.initialize` has run and
-  the SDK's prerequisites have finished, with a pharmacy selected in the SDK and an API key entitled to CardLink;
-  otherwise `IaCardLinkEvent.failedToInitialize` is sent. On iOS, `launch` no longer authenticates with `sdkApiKey`
-  and no longer uses `pharmacyId`; both are still required on Android.
+- **`cardLink.launch` takes its configuration from the SDK.** Its `sdkApiKey`, `pharmacyId`, `environment`,
+  `appId`, `coreAppLogFileURL`, `supportsLiquidGlass`, `primaryColor`, `buttonsColor`, `textLinkColor` and
+  `bottomNavigationColor` parameters are removed. Pass them to `IaSdk.initialize` instead (`accessKey`,
+  `serverEnvironment`, `appStoreId`/`playStoreId`, `hostAppLogFilePath`, `uiConfiguration`), and select the pharmacy
+  with `IaSdk.instance.pharmacy.setPharmacyId`. CardLink only starts after `IaSdk.initialize` has run and the SDK's
+  prerequisites have finished, with a pharmacy selected in the SDK and an API key entitled to CardLink; otherwise
+  `IaCardLinkEvent.failedToInitialize` is sent.
 - **`IaUIConfiguration.supportsLiquidGlass` defaults to `true`**, so SDK screens use Liquid Glass on iOS 26 and later.
   Set it to `false` only if your iOS app is built with Xcode 26 and runs in compatibility mode
   (`UIDesignRequiresCompatibility` set to `true`). See [Appearance](docs/appearance.md).

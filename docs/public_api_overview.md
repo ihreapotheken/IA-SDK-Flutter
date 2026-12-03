@@ -53,6 +53,7 @@ streams marked this way are never called on the other platform.
 
 ### Settings
 - `IaSdk.instance.setShouldShowMascotIllustrations(shouldShowMascotIllustrations:)` - Shows or hides the mascot illustrations (iOS only)
+- `IaSdk.instance.setColorPalette(palette)` - Sets the SDK-wide color palette, after `initialize` (iOS only)
 - `IaSdk.instance.setHapticFeedbackEnabled(isEnabled:)` - Turns haptic feedback on or off (Android only)
 
 ### Callbacks and streams

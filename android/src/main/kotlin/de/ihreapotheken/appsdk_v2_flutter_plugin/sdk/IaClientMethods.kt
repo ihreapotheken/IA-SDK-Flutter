@@ -179,6 +179,13 @@ internal class IaClientMethods(
         setShouldShowMascotIllustrations,
 
         /**
+         * Sets the SDK-wide color palette. iOS only.
+         *
+         * The Android AppSDK has no SDK-wide color palette to set at runtime yet.
+         */
+        setColorPalette,
+
+        /**
          * Clears the selected pharmacy identifier.
          */
         clearPharmacyId,
@@ -1081,6 +1088,7 @@ internal class IaClientMethods(
             FlutterCall.getCartDetails.name,
             FlutterCall.deleteOrderHistory.name,
             FlutterCall.setShouldShowMascotIllustrations.name,
+            FlutterCall.setColorPalette.name,
             FlutterCall.clearProductGridCache.name,
             FlutterCall.resetLegalDisclaimer.name,
             FlutterCall.setIsOnboardingShown.name,

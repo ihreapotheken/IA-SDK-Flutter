@@ -259,6 +259,27 @@ class ServicesView extends StatelessWidget {
           title: 'Appearance',
           children: [
             if (Platform.isIOS) const _MascotIllustrationsRow(),
+            IaActionRow(
+              title: 'Set Green Color Palette',
+              description: 'Primary, button, link and navigation colors',
+              platform: IaPlatform.ios,
+              onTap: () => run(() async {
+                const green = Color(0xFF2E7D32);
+                await sdk.setColorPalette(
+                  const IaColorPalette(primary: green, button: green, link: green, bottomNavigation: green),
+                );
+                return 'Green color palette set';
+              }),
+            ),
+            IaActionRow(
+              title: 'Reset Color Palette',
+              description: 'SDK default colors',
+              platform: IaPlatform.ios,
+              onTap: () => run(() async {
+                await sdk.setColorPalette(const IaColorPalette());
+                return 'Color palette reset';
+              }),
+            ),
             for (final isEnabled in [true, false])
               IaActionRow(
                 title: '${isEnabled ? 'Enable' : 'Disable'} Haptic Feedback',

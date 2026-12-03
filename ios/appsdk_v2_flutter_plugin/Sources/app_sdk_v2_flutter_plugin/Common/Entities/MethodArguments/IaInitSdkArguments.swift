@@ -31,7 +31,6 @@ struct IaCardLinkConfigurationArguments: Decodable {
         // phone number isn't passed through the initializer's formatting again.
         if let userId, userId != configuration.userId {
             updated = CardLinkConfiguration(
-                pharmacyId: configuration.pharmacyId,
                 consentStatus: configuration.consentStatus,
                 canCode: configuration.canCode,
                 phoneNumber: configuration.phoneNumber,

@@ -29,6 +29,8 @@ enum _Methods with IaBaseMethods implements IaBaseMethods {
 
   setShouldShowMascotIllustrations,
 
+  setColorPalette,
+
   resetPrerequisites,
 
   resetLegalDisclaimer,
@@ -79,6 +81,8 @@ enum _Methods with IaBaseMethods implements IaBaseMethods {
         return _RequestModelSetUserAddress;
       case _Methods.setShouldShowMascotIllustrations:
         return _RequestModelSetShouldShowMascotIllustrations;
+      case _Methods.setColorPalette:
+        return _RequestModelSetColorPalette;
       case _Methods.setIsOnboardingShown:
       case _Methods.setHapticFeedbackEnabled:
       case _Methods.setLogMessageForwardingEnabled:

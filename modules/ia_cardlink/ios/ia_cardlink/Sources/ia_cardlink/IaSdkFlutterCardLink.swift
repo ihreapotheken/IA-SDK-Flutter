@@ -18,8 +18,6 @@ public class IaSdkFlutterCardLink: NSObject, FlutterPlugin {
 
     private static var closedWithSdkScreensObserver: NSObjectProtocol?
 
-    private static var environmentWasSetObserver: NSObjectProtocol?
-
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(
             name: "de.ihreapotheken/sdk/cardLink",
@@ -55,19 +53,6 @@ public class IaSdkFlutterCardLink: NSObject, FlutterPlugin {
         ) { [weak instance] _ in
             Task { @MainActor in
                 instance?.launchHandler.handleClosedWithSdkScreens()
-            }
-        }
-
-        if let previousObserver = environmentWasSetObserver {
-            NotificationCenter.default.removeObserver(previousObserver)
-        }
-        environmentWasSetObserver = NotificationCenter.default.addObserver(
-            forName: Notification.Name("de.ihreapotheken.sdk.flutter.sdkEnvironmentWasSet"),
-            object: nil,
-            queue: .main
-        ) { [weak instance] _ in
-            Task { @MainActor in
-                instance?.launchHandler.handleEnvironmentSetByInitialize()
             }
         }
     }
