@@ -61,12 +61,8 @@ class CardLinkEventSender {
     func sendFailedToInitializeEvent(error: CardLinkOutputAction.InitializationError) {
         let reason: String
         switch error {
-        case .missingAuthenticationKey:
-            reason = "Missing authentication key."
         case .missingPharmacyID:
             reason = "Missing pharmacy ID."
-        case .failedToAuthenticate:
-            reason = "Failed to authenticate, please check your authentication key and bundle id."
         case .sdkNotInitialized:
             reason = "The SDK isn't initialized."
         case .missingCardLinkEntitlement:

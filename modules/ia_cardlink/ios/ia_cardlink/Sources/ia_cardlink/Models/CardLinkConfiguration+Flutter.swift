@@ -5,7 +5,6 @@ import IACardLink
 extension IACore.CardLinkConfiguration {
     
     init(args: [String: Any]) {
-        let pharmacyId = args["pharmacyId"] as? String ?? ""
         let consentStatusString = args["consentStatus"] as? String ?? "SHOW_CONSENT"
         let phoneNumber = args["phoneNumber"] as? String ?? ""
         let userId = args["userId"] as? String
@@ -26,7 +25,6 @@ extension IACore.CardLinkConfiguration {
         }
         
         self.init(
-            pharmacyId: pharmacyId,
             consentStatus: consentStatus,
             canCode: canCode,
             phoneNumber: phoneNumber,
