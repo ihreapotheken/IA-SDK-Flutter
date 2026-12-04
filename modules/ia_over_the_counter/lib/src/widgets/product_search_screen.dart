@@ -2,6 +2,8 @@ import 'package:ia_interface/ia_interface.dart';
 
 /// The product search screen, embedded in the host's UI. See [IaSdkScreenView].
 ///
+/// {@category Presentation}
+/// {@category ProductSearchScreen}
 class IaProductSearchScreen extends IaSdkScreenView {
   /// Default constructor for [IaProductSearchScreen].
   ///

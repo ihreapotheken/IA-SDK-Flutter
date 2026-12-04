@@ -4,6 +4,8 @@ import 'package:ia_interface/ia_interface.dart';
 ///
 /// The prescription scanners can't be embedded; on Android the user opens them from this screen.
 ///
+/// {@category Presentation}
+/// {@category RedeemPrescriptionScreen}
 class IaRedeemPrescriptionScreen extends IaSdkScreenView {
   /// Default constructor for [IaRedeemPrescriptionScreen].
   ///

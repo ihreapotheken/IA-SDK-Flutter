@@ -6,6 +6,7 @@ import 'package:ia_interface/ia_interface.dart';
 /// On Android the app's activity must be a `ComponentActivity`, such as `FlutterFragmentActivity`; with
 /// `FlutterActivity` creating the component fails.
 ///
+/// {@category CartButton}
 class IaCartButton extends StatelessWidget {
   /// Default constructor for [IaCartButton].
   ///
