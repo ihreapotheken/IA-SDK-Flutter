@@ -93,7 +93,7 @@ class ServicesView extends StatelessWidget {
                 final appointmentBooking = pharmacy.data['appointmentBookingServices'] as Map<String, dynamic>?;
                 return [
                   '${pharmacy.name}, ${pharmacy.street}, ${pharmacy.city}',
-                  'Medical supply partner: ${medicalSupplyPartner == null ? 'none' : '${medicalSupplyPartner['name']}, ${medicalSupplyPartner['city'] ?? '-'}, ${medicalSupplyPartner['distance'] ?? '-'} m'}',
+                  'Medical supply partner: ${medicalSupplyPartner == null ? 'none' : '${medicalSupplyPartner['name']}, ${medicalSupplyPartner['city'] ?? '-'}, ${(medicalSupplyPartner['distance'] as num?)?.round() ?? '-'} m'}',
                   if (appointmentBooking != null)
                     'Appointments: medical aid ${appointmentBooking['allowsMedicalAid']}, address required ${appointmentBooking['isAddressRequired']}',
                 ].join('\n');
