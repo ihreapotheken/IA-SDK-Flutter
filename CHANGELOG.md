@@ -1,6 +1,6 @@
 ## Unreleased
 
-Native SDK: Android 2.11.1, iOS 2.11.0.
+Native SDK: Android 2.11.1-beta.1, iOS 2.11.0.
 
 ### Added
 
