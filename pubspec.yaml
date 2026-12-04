@@ -27,6 +27,17 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   dartdoc: ^9.0.2
+  # For the API reference only (lib/modules.dart). Dev dependencies don't reach the apps that use the plugin.
+  ia_cardlink:
+    path: modules/ia_cardlink
+  ia_ordering:
+    path: modules/ia_ordering
+  ia_over_the_counter:
+    path: modules/ia_over_the_counter
+  ia_pharmacy:
+    path: modules/ia_pharmacy
+  ia_prescription:
+    path: modules/ia_prescription
 
 flutter:
   plugin:
