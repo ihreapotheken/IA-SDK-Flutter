@@ -72,11 +72,7 @@ class ExampleAppConfig {
       clientId: clientId,
       serverEnvironment: serverEnvironment,
       shouldFetchThemeFromRemote: false,
-      // TODO: The QA features are hardcoded here. They could move to the Startup Settings in the Services tab, see
-      // ExampleStartupSettings, so they can be changed while testing the Flutter wrapper without editing this file.
-      qaConfiguration: serverEnvironment == IaSdkConfigurationServerEnvironment.production
-          ? null
-          : const IaSdkConfigurationQa(showTestPharmaciesInApofinder: true),
+      qaConfiguration: startupSettings.qaConfiguration,
       footer: IaSdkConfigurationFooter(
         shouldShowAppSettings: true,
         shouldShowImprint: true,

@@ -20,6 +20,9 @@ class ExampleStartupSettings {
     this.playStoreId,
     this.isAnalyticsEnabled,
     this.isCrashReportingEnabled = true,
+    this.qaShowTestPharmaciesInApofinder = true,
+    this.qaAlwaysRecheckLabTestStatus = false,
+    this.qaFeatures = const {},
   });
 
   /// The ia.de backend. `null` uses the one the app was built for, see [buildServerEnvironment].
@@ -64,6 +67,29 @@ class ExampleStartupSettings {
   ///
   final bool isCrashReportingEnabled;
 
+  /// QA option: whether Apofinder also lists test pharmacies. QA options apply only outside production.
+  ///
+  final bool qaShowTestPharmaciesInApofinder;
+
+  /// QA option: whether every undecided lab test status is re-checked whenever a lab test list opens.
+  ///
+  final bool qaAlwaysRecheckLabTestStatus;
+
+  /// QA tools of the iOS SDK.
+  ///
+  final Set<IaSdkQaFeature> qaFeatures;
+
+  /// The QA configuration of these settings, `null` in production.
+  ///
+  IaSdkConfigurationQa? get qaConfiguration {
+    if (effectiveServerEnvironment == IaSdkConfigurationServerEnvironment.production) return null;
+    return IaSdkConfigurationQa(
+      showTestPharmaciesInApofinder: qaShowTestPharmaciesInApofinder,
+      alwaysRecheckLabTestStatus: qaAlwaysRecheckLabTestStatus,
+      features: qaFeatures,
+    );
+  }
+
   /// The backend the app was built for, passed as `--dart-define iaServerEnv=…` by the deploy scripts, which also put
   /// it in the launcher label. Staging without it.
   ///
@@ -100,6 +126,9 @@ class ExampleStartupSettings {
     ValueGetter<String?>? playStoreId,
     ValueGetter<bool?>? isAnalyticsEnabled,
     bool? isCrashReportingEnabled,
+    bool? qaShowTestPharmaciesInApofinder,
+    bool? qaAlwaysRecheckLabTestStatus,
+    Set<IaSdkQaFeature>? qaFeatures,
   }) {
     return ExampleStartupSettings(
       serverEnvironment: serverEnvironment != null ? serverEnvironment() : this.serverEnvironment,
@@ -112,6 +141,9 @@ class ExampleStartupSettings {
       playStoreId: playStoreId != null ? playStoreId() : this.playStoreId,
       isAnalyticsEnabled: isAnalyticsEnabled != null ? isAnalyticsEnabled() : this.isAnalyticsEnabled,
       isCrashReportingEnabled: isCrashReportingEnabled ?? this.isCrashReportingEnabled,
+      qaShowTestPharmaciesInApofinder: qaShowTestPharmaciesInApofinder ?? this.qaShowTestPharmaciesInApofinder,
+      qaAlwaysRecheckLabTestStatus: qaAlwaysRecheckLabTestStatus ?? this.qaAlwaysRecheckLabTestStatus,
+      qaFeatures: qaFeatures ?? this.qaFeatures,
     );
   }
 
@@ -125,6 +157,9 @@ class ExampleStartupSettings {
   static const _playStoreIdKey = 'playStoreId';
   static const _analyticsKey = 'analyticsEnabled';
   static const _crashReportingKey = 'crashReportingEnabled';
+  static const _qaTestPharmaciesKey = 'qaShowTestPharmaciesInApofinder';
+  static const _qaRecheckLabTestStatusKey = 'qaAlwaysRecheckLabTestStatus';
+  static const _qaFeaturesKey = 'qaFeatures';
 
   static const _keys = {
     _serverEnvironmentKey,
@@ -137,6 +172,9 @@ class ExampleStartupSettings {
     _playStoreIdKey,
     _analyticsKey,
     _crashReportingKey,
+    _qaTestPharmaciesKey,
+    _qaRecheckLabTestStatusKey,
+    _qaFeaturesKey,
   };
 
   /// Reads the cached settings. Settings that were never changed keep their defaults.
@@ -155,6 +193,10 @@ class ExampleStartupSettings {
       playStoreId: values[_playStoreIdKey] as String?,
       isAnalyticsEnabled: values[_analyticsKey] as bool?,
       isCrashReportingEnabled: values[_crashReportingKey] as bool? ?? defaults.isCrashReportingEnabled,
+      qaShowTestPharmaciesInApofinder: values[_qaTestPharmaciesKey] as bool? ?? defaults.qaShowTestPharmaciesInApofinder,
+      qaAlwaysRecheckLabTestStatus: values[_qaRecheckLabTestStatusKey] as bool? ?? defaults.qaAlwaysRecheckLabTestStatus,
+      qaFeatures:
+          (values[_qaFeaturesKey] as List?)?.map((name) => IaSdkQaFeature.values.asNameMap()[name]).nonNulls.toSet() ?? defaults.qaFeatures,
     );
   }
 
@@ -177,6 +219,9 @@ class ExampleStartupSettings {
     final isAnalyticsEnabled = this.isAnalyticsEnabled;
     await (isAnalyticsEnabled == null ? preferences.remove(_analyticsKey) : preferences.setBool(_analyticsKey, isAnalyticsEnabled));
     await preferences.setBool(_crashReportingKey, isCrashReportingEnabled);
+    await preferences.setBool(_qaTestPharmaciesKey, qaShowTestPharmaciesInApofinder);
+    await preferences.setBool(_qaRecheckLabTestStatusKey, qaAlwaysRecheckLabTestStatus);
+    await preferences.setStringList(_qaFeaturesKey, [for (final feature in qaFeatures) feature.name]);
   }
 
   /// Removes every cached setting, so the next app start uses the defaults.

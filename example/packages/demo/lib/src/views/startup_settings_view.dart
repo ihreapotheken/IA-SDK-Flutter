@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:appsdk_v2_flutter_plugin/sdk.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ia_example_demo/ia_client_config.dart';
 import 'package:ia_example_demo/src/settings/startup_settings.dart';
@@ -76,6 +77,46 @@ class StartupSettingsSection extends StatelessWidget {
     final newValue = entered.isEmpty ? null : entered;
     if (newValue == value) return;
     await _update(context, update(newValue));
+  }
+
+  /// Asks for the iOS QA tools to turn on, then saves them.
+  ///
+  static Future<void> _editQaFeatures(BuildContext context, ExampleStartupSettings settings) async {
+    final selected = {...settings.qaFeatures};
+    final isConfirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('QA tools (iOS)'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final feature in IaSdkQaFeature.values)
+                      CheckboxListTile(
+                        title: Text(feature.name),
+                        value: selected.contains(feature),
+                        onChanged: (value) {
+                          setState(() => value == true ? selected.add(feature) : selected.remove(feature));
+                        },
+                      ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
+                TextButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('OK')),
+              ],
+            );
+          },
+        );
+      },
+    );
+    if (isConfirmed != true || !context.mounted) return;
+    if (setEquals(selected, settings.qaFeatures)) return;
+    await _update(context, settings.copyWith(qaFeatures: selected));
   }
 
   static String _serverEnvironmentLabel(IaSdkConfigurationServerEnvironment environment) {
@@ -191,6 +232,26 @@ class StartupSettingsSection extends StatelessWidget {
             value: settings.appStoreId,
             update: (value) => settings.copyWith(appStoreId: () => value),
           ),
+        ),
+        if (settings.effectiveServerEnvironment == IaSdkConfigurationServerEnvironment.production)
+          const IaHint('The QA options below apply only outside production.'),
+        IaSwitchRow(
+          title: 'QA: Test pharmacies in Apofinder',
+          description: 'Apofinder also lists test pharmacies',
+          value: settings.qaShowTestPharmaciesInApofinder,
+          onChanged: (value) => _update(context, settings.copyWith(qaShowTestPharmaciesInApofinder: value)),
+        ),
+        IaSwitchRow(
+          title: 'QA: Always recheck lab test status',
+          description: 'Re-checks undecided lab test statuses whenever a lab test list opens',
+          value: settings.qaAlwaysRecheckLabTestStatus,
+          onChanged: (value) => _update(context, settings.copyWith(qaAlwaysRecheckLabTestStatus: value)),
+        ),
+        IaValueRow(
+          title: 'QA tools',
+          value: settings.qaFeatures.isEmpty ? 'None' : settings.qaFeatures.map((feature) => feature.name).join(', '),
+          platform: IaPlatform.ios,
+          onTap: () => _editQaFeatures(context, settings),
         ),
         IaActionRow(
           title: 'Reset to Defaults',

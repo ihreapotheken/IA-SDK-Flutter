@@ -5,6 +5,8 @@
 #
 # Generate the docs with `scripts/generate-docs.sh`, which also fixes the links between the guides.
 dartdoc:
+  # The modules are packages of their own, which dart doc doesn't document. lib/modules.dart re-exports them for the
+  # docs only, so their classes (e.g. the IaProductGrid and IaCartButton widgets) get pages of their own.
   categories:
     Overview:
       displayName: Public API Overview

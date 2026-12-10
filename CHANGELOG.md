@@ -1,6 +1,6 @@
 ## Unreleased
 
-Native SDK: Android 2.11.1-beta.1, iOS 2.11.0.
+Native SDK: Android 2.11.2, iOS 2.11.0.
 
 ### Added
 
@@ -54,6 +54,9 @@ Native SDK: Android 2.11.1-beta.1, iOS 2.11.0.
 - Navigation targets reported on Android: `start`, `search`, `redeemPrescription`, `thankYouCompleted`.
 - Example app: an Events tab with all callbacks and switchable host answers, and buttons for the new APIs. Buttons
   for single-platform APIs only show on their platform.
+- Example app: the QA options (test pharmacies in Apofinder, `alwaysRecheckLabTestStatus` and the iOS QA tools) are
+  startup settings in the Services tab instead of being hardcoded, and Get Pharmacy shows the medical supply partner
+  and the appointment booking fields of native SDK 2.11.0.
 - Example app flavors: `demo`, the default, and `singleEntryPoint`, a public example of a host app that opens the SDK
   from a single screen. Each app is a local package in `example/packages/`, next to one with what they share. The
   flavors share the app's signing, so either is delivered like the demo, see `example/README.md`.
