@@ -118,7 +118,7 @@ Navigator.of(context).push(
   the user goes back from the first screen of the flow, also without an `embedStyle`. The system back action closes
   the route as for any other one.
 - **Activity:** On Android the app's activity must be a `ComponentActivity`, such as `FlutterFragmentActivity`.
-- **Options:** `IaApofinderScreen(isCancellable:)` and `IaProductSearchScreen(focusesOnAppear:)` are only used on iOS,
-  as for the launch methods.
+- **Options:** `IaApofinderScreen(isCancellable:)` is only used on iOS, as for the launch method. On Android
+  `IaProductSearchScreen(focusesOnAppear: true)` opens the SDK's focused search entry point.
 - **Scanners:** The prescription scanners can't be shown as platform views. On iOS use `launchPrescriptionScanner`, on
   Android open them from the redeem prescription screen.

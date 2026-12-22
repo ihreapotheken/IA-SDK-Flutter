@@ -16,7 +16,7 @@ class IaProductSearchScreen extends IaSdkScreenView {
 
   /// Whether the search field is focused when the screen opens, `null` keeps the SDK default.
   ///
-  /// Note: Only supported on iOS.
+  /// On Android `true` opens the SDK's focused search entry point, `false` and `null` the regular search screen.
   ///
   final bool? focusesOnAppear;
 

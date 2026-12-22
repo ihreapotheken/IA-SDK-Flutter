@@ -1,8 +1,15 @@
 ## Unreleased
 
-Native SDK: Android 2.11.2, iOS 2.11.0.
+Native SDK 2.12.0.
 
 ### Added
+
+- Over the counter: `setStartScreenCustomProductGrid(IaCustomProductGrid?)` shows a product grid with the host app's
+  products (title and PZNs) on the SDK start screen, above "Aktuelle Angebote", on both platforms. `null` removes it.
+- `IaSdkNavigationTarget.searchInput` (Android): the user tapped a search field, so the search should open with the
+  field focused.
+- `IaSdkQaFeature.enableGlobalSearch` (iOS) and `IaSdkQaMockSdkFeatures.isGlobalSearchEnabled` (Android) turn on
+  Global Search 2.0; `IaSdkQaMockSdkFeatures.isAppointmentBookingEnabled` (Android) mocks appointment booking.
 
 - `IaSdkConfigurationQa.alwaysRecheckLabTestStatus`: re-checks every undecided lab test status whenever a lab test
   list opens, ignoring the re-check interval, on both platforms.
@@ -165,6 +172,8 @@ Native SDK: Android 2.11.2, iOS 2.11.0.
 
 ### Changed
 
+- Android: `launchProductSearchRoute(focusesOnAppear: true)` and `IaProductSearchScreen(focusesOnAppear: true)` open
+  the product search with the search field focused (`IaScreen.SearchInputScreen` of native SDK 2.12.0), as on iOS.
 - **`IaUIConfiguration.supportsLiquidGlass` defaults to `true`**, so SDK screens use Liquid Glass on iOS 26 and later.
   Set it to `false` only if your iOS app is built with Xcode 26 and runs in compatibility mode
   (`UIDesignRequiresCompatibility` set to `true`). See [Appearance](docs/appearance.md).

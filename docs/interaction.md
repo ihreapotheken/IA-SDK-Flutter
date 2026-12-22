@@ -61,6 +61,7 @@ Navigation targets (`IaSdkNavigationTarget`):
 | `imprint` | "Impressum" footer button tapped | Shows the imprint from CMS |
 | `start` | SDK wants to open the start screen (Android only) | Shows the SDK start screen |
 | `search` | SDK wants to open the product search (Android only) | Shows the SDK product search |
+| `searchInput` | User tapped a search field, the search should open with the field focused (Android only) | Shows the SDK product search with the field focused |
 | `redeemPrescription` | SDK wants to open the redeem prescription screen (Android only) | Shows the SDK screen |
 | `thankYouCompleted` | User finished the thank you screen (Android only) | — |
 
