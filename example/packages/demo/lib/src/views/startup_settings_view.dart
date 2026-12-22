@@ -247,6 +247,21 @@ class StartupSettingsSection extends StatelessWidget {
           value: settings.qaAlwaysRecheckLabTestStatus,
           onChanged: (value) => _update(context, settings.copyWith(qaAlwaysRecheckLabTestStatus: value)),
         ),
+        IaSwitchRow(
+          title: 'QA: Global Search 2.0',
+          description: 'Mocks the pharmacy\'s SDK features with Global Search on, the others with their defaults. On '
+              'iOS use the enableGlobalSearch QA tool',
+          platform: IaPlatform.android,
+          value: settings.qaMockGlobalSearch,
+          onChanged: (value) => _update(context, settings.copyWith(qaMockGlobalSearch: value)),
+        ),
+        IaSwitchRow(
+          title: 'QA: Appointment booking',
+          description: 'Mocks the pharmacy\'s SDK features with appointment booking on, the others with their defaults',
+          platform: IaPlatform.android,
+          value: settings.qaMockAppointmentBooking,
+          onChanged: (value) => _update(context, settings.copyWith(qaMockAppointmentBooking: value)),
+        ),
         IaValueRow(
           title: 'QA tools',
           value: settings.qaFeatures.isEmpty ? 'None' : settings.qaFeatures.map((feature) => feature.name).join(', '),

@@ -182,6 +182,34 @@ class ServicesView extends StatelessWidget {
           ],
         ),
         IaSection(
+          title: 'Over the counter',
+          children: [
+            IaActionRow(
+              title: 'Set Start Screen Custom Product Grid',
+              description: 'Comma-separated PZNs, shown above "Aktuelle Angebote"',
+              onTap: () async {
+                final pzns = await _promptForText(context, 'PZNs', initialValue: '03464237, 00958281');
+                if (pzns == null || !context.mounted) return;
+                await run(() async {
+                  final grid = IaCustomProductGrid(
+                    title: 'Empfohlene Produkte',
+                    pzns: [for (final pzn in pzns.split(',')) pzn.trim()],
+                  );
+                  await sdk.overTheCounter.setStartScreenCustomProductGrid(grid);
+                  return 'Custom product grid set: ${grid.pzns.join(', ')}. Open the start screen to see it.';
+                });
+              },
+            ),
+            IaActionRow(
+              title: 'Remove Start Screen Custom Product Grid',
+              onTap: () => run(() async {
+                await sdk.overTheCounter.setStartScreenCustomProductGrid(null);
+                return 'Custom product grid removed';
+              }),
+            ),
+          ],
+        ),
+        IaSection(
           title: 'User',
           children: [
             IaActionRow(
