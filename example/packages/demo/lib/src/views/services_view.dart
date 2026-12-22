@@ -182,6 +182,38 @@ class ServicesView extends StatelessWidget {
           ],
         ),
         IaSection(
+          title: 'Over the counter',
+          children: [
+            IaActionRow(
+              title: 'Set Start Screen Custom Product Grid',
+              description: 'Comma-separated PZNs, shown above "Aktuelle Angebote"',
+              onTap: () async {
+                final input = await _promptForProductGrid(context);
+                if (input == null || !context.mounted) return;
+                if (input.isDelayed) {
+                  showIaToast(context, 'Setting the grid in ${_productGridDelay.inSeconds} seconds, open the start screen now.');
+                }
+                await run(() async {
+                  if (input.isDelayed) await Future<void>.delayed(_productGridDelay);
+                  final grid = IaCustomProductGrid(
+                    title: 'Empfohlene Produkte',
+                    pzns: [for (final pzn in input.pzns.split(',')) pzn.trim()],
+                  );
+                  await sdk.overTheCounter.setStartScreenCustomProductGrid(grid);
+                  return 'Custom product grid set: ${grid.pzns.join(', ')}. Open the start screen to see it.';
+                });
+              },
+            ),
+            IaActionRow(
+              title: 'Remove Start Screen Custom Product Grid',
+              onTap: () => run(() async {
+                await sdk.overTheCounter.setStartScreenCustomProductGrid(null);
+                return 'Custom product grid removed';
+              }),
+            ),
+          ],
+        ),
+        IaSection(
           title: 'User',
           children: [
             IaActionRow(
@@ -377,23 +409,67 @@ class ServicesView extends StatelessWidget {
     );
   }
 
+  static const _productGridDelay = Duration(seconds: 10);
+
+  /// Asks for the PZNs of the custom product grid, `null` when cancelled. The delay leaves time to open the start
+  /// screen, to test a host app that sets the grid while the screen is already open.
+  ///
+  static Future<({String pzns, bool isDelayed})?> _promptForProductGrid(BuildContext context) {
+    var pzns = '03464237, 00958281';
+    var isDelayed = false;
+    return showDialog<({String pzns, bool isDelayed})>(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('PZNs'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextFormField(initialValue: pzns, autofocus: true, onChanged: (text) => pzns = text),
+                    CheckboxListTile(
+                      title: Text('Set after ${_productGridDelay.inSeconds} seconds'),
+                      contentPadding: EdgeInsets.zero,
+                      value: isDelayed,
+                      onChanged: (value) => setState(() => isDelayed = value ?? false),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop((pzns: pzns.trim(), isDelayed: isDelayed)),
+                  child: const Text('OK'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   /// Asks for a text value, `null` when cancelled.
   ///
   static Future<String?> _promptForText(BuildContext context, String title, {String initialValue = ''}) {
-    final controller = TextEditingController(text: initialValue);
+    // No TextEditingController: the dialog future completes before the closing animation ends, so disposing one then is too early.
+    var value = initialValue;
     return showDialog<String>(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text(title),
-          content: TextField(controller: controller, autofocus: true),
+          content: TextFormField(initialValue: initialValue, autofocus: true, onChanged: (text) => value = text),
           actions: [
             TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-            TextButton(onPressed: () => Navigator.of(context).pop(controller.text.trim()), child: const Text('OK')),
+            TextButton(onPressed: () => Navigator.of(context).pop(value.trim()), child: const Text('OK')),
           ],
         );
       },
-    ).whenComplete(controller.dispose);
+    );
   }
 }
 

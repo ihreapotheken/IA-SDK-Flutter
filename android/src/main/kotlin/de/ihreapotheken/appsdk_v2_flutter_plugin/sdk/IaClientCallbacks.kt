@@ -59,6 +59,7 @@ class IaClientCallbacks(
             IaScreen.ApofinderScreen -> "apofinder"
             IaScreen.StartScreen -> "start"
             IaScreen.SearchScreen -> "search"
+            IaScreen.SearchInputScreen -> "searchInput"
             IaScreen.RedeemPrescription -> "redeemPrescription"
             IaScreen.ThankYouScreenCompleted -> "thankYouCompleted"
         }

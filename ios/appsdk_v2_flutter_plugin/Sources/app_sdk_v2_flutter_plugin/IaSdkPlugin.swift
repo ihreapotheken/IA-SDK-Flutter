@@ -133,6 +133,9 @@ final class IASDKPlugin {
             case FlutterCall.clearProductGridCache.name:
                 return try await overTheCounterWrapper.clearProductGridCache()
 
+            case FlutterCall.setStartScreenCustomProductGrid.name:
+                return try overTheCounterWrapper.setStartScreenCustomProductGrid(arguments: call.arguments)
+
             case FlutterCall.resetLegalDisclaimer.name:
                 return try await iaSdkWrapper.resetLegalDisclaimer()
 

@@ -45,4 +45,5 @@ Scaffold(
 > Read [Presentation](../presentation.md) in order to understand how IA SDK screens can be presented in your app.
 
 ## Platform differences
-- **focusesOnAppear:** Only used on iOS.
+- **focusesOnAppear:** On Android `true` opens the SDK's focused search entry point (`IaScreen.SearchInputScreen`),
+  with the keyboard shown; `false` and `null` open the regular search screen.

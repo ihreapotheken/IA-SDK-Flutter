@@ -74,6 +74,9 @@ See [SDK Interaction](interaction.md).
 - `IaModuleOverTheCounter()` - The module, pass it to `register`
 - `launchProductSearchRoute(focusesOnAppear:)` - Shows the [Product Search Screen](screens/product_search_screen.md)
 - `clearProductGridCache()` - Clears the cached products of product grids (iOS only)
+- `setStartScreenCustomProductGrid(IaCustomProductGrid?)` - Shows a product grid with your own products (title and
+  PZNs) on the SDK start screen, above "Aktuelle Angebote"; `null` removes it. Kept in memory only, set it on every app
+  start
 - `IaProductGrid(type:)` - Inline component that shows a grid of products, see [IaProductGrid](components/product_grid.md)
 - `IaProductSearchScreen(focusesOnAppear:)` - The [Product Search Screen](screens/product_search_screen.md) as a widget for your own UI
 

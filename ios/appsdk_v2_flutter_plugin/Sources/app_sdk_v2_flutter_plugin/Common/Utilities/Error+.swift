@@ -55,6 +55,7 @@ extension Error {
         case .launchPrerequisiteFlow: "LAUNCH_PREREQUISITE_FLOW_ERROR"
         case .isPrerequisiteFlowCompleted: "IS_PREREQUISITE_FLOW_COMPLETED_ERROR"
         case .clearProductGridCache: "CLEAR_PRODUCT_GRID_CACHE_ERROR"
+        case .setStartScreenCustomProductGrid: "SET_START_SCREEN_CUSTOM_PRODUCT_GRID_ERROR"
         case .resetLegalDisclaimer: "RESET_LEGAL_DISCLAIMER_ERROR"
         case .resetAnalyticsConsent: "RESET_ANALYTICS_CONSENT_ERROR"
         case .setIsOnboardingShown: "SET_IS_ONBOARDING_SHOWN_ERROR"

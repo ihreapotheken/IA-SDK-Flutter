@@ -74,7 +74,6 @@ class _ScreensViewState extends State<ScreensView> {
           IaActionRow(title: 'Product Search', onTap: () => launch(sdk.overTheCounter.launchProductSearchRoute)),
           IaActionRow(
             title: 'Product Search, Focused',
-            platform: IaPlatform.ios,
             onTap: () => launch(() => sdk.overTheCounter.launchProductSearchRoute(focusesOnAppear: true)),
           ),
           IaActionRow(title: 'Cart', onTap: () => launch(sdk.ordering.launchCartScreen)),
@@ -200,6 +199,9 @@ class _ManualScreensSection extends StatelessWidget {
   static final _screens = <String, _ScreenBuilder>{
     'IaStartScreen': (embedStyle, onDismiss) => IaStartScreen(embedStyle: embedStyle, onDismiss: onDismiss),
     'IaProductSearchScreen': (embedStyle, onDismiss) => IaProductSearchScreen(embedStyle: embedStyle, onDismiss: onDismiss),
+    'IaProductSearchScreen, focused': (embedStyle, onDismiss) {
+      return IaProductSearchScreen(embedStyle: embedStyle, onDismiss: onDismiss, focusesOnAppear: true);
+    },
     'IaCartScreen': (embedStyle, onDismiss) => IaCartScreen(embedStyle: embedStyle, onDismiss: onDismiss),
     'IaPharmacyScreen': (embedStyle, onDismiss) => IaPharmacyScreen(embedStyle: embedStyle, onDismiss: onDismiss),
     'IaApofinderScreen': (embedStyle, onDismiss) => IaApofinderScreen(embedStyle: embedStyle, onDismiss: onDismiss),

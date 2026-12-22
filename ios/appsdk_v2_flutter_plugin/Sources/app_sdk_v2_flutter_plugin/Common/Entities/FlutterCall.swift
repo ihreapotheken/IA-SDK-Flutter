@@ -133,6 +133,11 @@ enum FlutterCall: CaseIterable {
     case clearProductGridCache
 
     /**
+     * Shows a product grid with the host app's products on the start screen, or removes it.
+     */
+    case setStartScreenCustomProductGrid
+
+    /**
      * Resets the accepted legal documents.
      */
     case resetLegalDisclaimer

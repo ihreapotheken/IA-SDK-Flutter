@@ -83,6 +83,7 @@
 		C3C0FB3DFADA63E9AD5C55D7 /* Pods-Runner.debug-demo.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-demo.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-demo.xcconfig"; sourceTree = "<group>"; };
 		DD56A6E633D4E564D3BBCE8F /* Pods-Runner.profile-singleentrypoint.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-singleentrypoint.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-singleentrypoint.xcconfig"; sourceTree = "<group>"; };
 		ED8802E3690BF170037F32A6 /* Pods-RunnerTests.debug-singleentrypoint.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-singleentrypoint.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-singleentrypoint.xcconfig"; sourceTree = "<group>"; };
+		78DABEA22ED26510000E7860 /* appsdk_v2_flutter_plugin */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = appsdk_v2_flutter_plugin; path = ../../ios/appsdk_v2_flutter_plugin; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -142,6 +143,7 @@
 		9740EEB11CF90186004384FC /* Flutter */ = {
 			isa = PBXGroup;
 			children = (
+				78DABEA22ED26510000E7860 /* appsdk_v2_flutter_plugin */,
 				784666492D4C4C64000A1A5F /* FlutterFramework */,
 				78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */,
 				3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */,
