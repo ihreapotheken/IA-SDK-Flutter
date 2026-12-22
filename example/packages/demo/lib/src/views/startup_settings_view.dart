@@ -55,24 +55,26 @@ class StartupSettingsSection extends StatelessWidget {
     required String? value,
     required ExampleStartupSettings Function(String? value) update,
   }) async {
-    final controller = TextEditingController(text: value);
+    // No TextEditingController: the dialog future completes before the closing animation ends, so disposing one then is too early.
+    var text = value ?? '';
     final entered = await showDialog<String>(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text(title),
-          content: TextField(
-            controller: controller,
+          content: TextFormField(
+            initialValue: value,
             autofocus: true,
+            onChanged: (newText) => text = newText,
             decoration: const InputDecoration(hintText: 'Empty to remove it'),
           ),
           actions: [
             TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-            TextButton(onPressed: () => Navigator.of(context).pop(controller.text.trim()), child: const Text('OK')),
+            TextButton(onPressed: () => Navigator.of(context).pop(text.trim()), child: const Text('OK')),
           ],
         );
       },
-    ).whenComplete(controller.dispose);
+    );
     if (entered == null || !context.mounted) return;
     final newValue = entered.isEmpty ? null : entered;
     if (newValue == value) return;

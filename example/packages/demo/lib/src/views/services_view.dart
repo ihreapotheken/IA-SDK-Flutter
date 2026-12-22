@@ -408,20 +408,21 @@ class ServicesView extends StatelessWidget {
   /// Asks for a text value, `null` when cancelled.
   ///
   static Future<String?> _promptForText(BuildContext context, String title, {String initialValue = ''}) {
-    final controller = TextEditingController(text: initialValue);
+    // No TextEditingController: the dialog future completes before the closing animation ends, so disposing one then is too early.
+    var value = initialValue;
     return showDialog<String>(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text(title),
-          content: TextField(controller: controller, autofocus: true),
+          content: TextFormField(initialValue: initialValue, autofocus: true, onChanged: (text) => value = text),
           actions: [
             TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-            TextButton(onPressed: () => Navigator.of(context).pop(controller.text.trim()), child: const Text('OK')),
+            TextButton(onPressed: () => Navigator.of(context).pop(value.trim()), child: const Text('OK')),
           ],
         );
       },
-    ).whenComplete(controller.dispose);
+    );
   }
 }
 
