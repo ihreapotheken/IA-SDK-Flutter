@@ -39,8 +39,8 @@ abstract class IaBaseCardLink extends IaBase {
   ///   closes, with SDK defaults for the palette colors not passed. Without colors the palette stays unchanged.
   /// - [environment]: Optional CardLink environment. When `null`, the environment `IaSdk` was initialized with
   ///   is used. On iOS, passing it also switches the environment of the whole SDK.
-  /// - [saveCardEnabled]: Optional flag to enable card saving. When `null`, card saving is off on Android and on on
-  ///   iOS. CardLink only offers to save the scanned card when saving cards is also enabled in the CMS, and on
+  /// - [saveCardEnabled]: Optional flag to enable card saving. When `null`, card saving is on, on both
+  ///   platforms; pass `false` to turn it off. CardLink only offers to save the scanned card when saving cards is also enabled in the CMS, and on
   ///   Android only when no [cardName] is passed.
   /// - [finishAction]: Determines what happens with prescriptions after NFC scanning. Only used on iOS, where
   ///   [IaCardLinkFinishAction.uploadPrescriptions] needs the Ordering module, an API key entitled to ordering, and

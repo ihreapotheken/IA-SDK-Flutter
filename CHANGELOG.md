@@ -173,6 +173,8 @@ Native SDK 2.12.0.
 
 - Android: `launchProductSearchRoute(focusesOnAppear: true)` and `IaProductSearchScreen(focusesOnAppear: true)` open
   the product search with the search field focused (`IaScreen.SearchInputScreen` of native SDK 2.12.0), as on iOS.
+- **Android: CardLink `launch` without `saveCardEnabled` offers to save the card again**, like iOS. Pass
+  `saveCardEnabled: false` to turn it off.
 - **`IaUIConfiguration.supportsLiquidGlass` defaults to `true`**, so SDK screens use Liquid Glass on iOS 26 and later.
   Set it to `false` only if your iOS app is built with Xcode 26 and runs in compatibility mode
   (`UIDesignRequiresCompatibility` set to `true`). See [Appearance](docs/appearance.md).
