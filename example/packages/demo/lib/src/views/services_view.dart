@@ -188,12 +188,16 @@ class ServicesView extends StatelessWidget {
               title: 'Set Start Screen Custom Product Grid',
               description: 'Comma-separated PZNs, shown above "Aktuelle Angebote"',
               onTap: () async {
-                final pzns = await _promptForText(context, 'PZNs', initialValue: '03464237, 00958281');
-                if (pzns == null || !context.mounted) return;
+                final input = await _promptForProductGrid(context);
+                if (input == null || !context.mounted) return;
+                if (input.isDelayed) {
+                  showIaToast(context, 'Setting the grid in ${_productGridDelay.inSeconds} seconds, open the start screen now.');
+                }
                 await run(() async {
+                  if (input.isDelayed) await Future<void>.delayed(_productGridDelay);
                   final grid = IaCustomProductGrid(
                     title: 'Empfohlene Produkte',
-                    pzns: [for (final pzn in pzns.split(',')) pzn.trim()],
+                    pzns: [for (final pzn in input.pzns.split(',')) pzn.trim()],
                   );
                   await sdk.overTheCounter.setStartScreenCustomProductGrid(grid);
                   return 'Custom product grid set: ${grid.pzns.join(', ')}. Open the start screen to see it.';
@@ -402,6 +406,49 @@ class ServicesView extends StatelessWidget {
       orderId: 'Some order id from host app',
       finishAction: finishAction,
       showActivityIndicator: showActivityIndicator,
+    );
+  }
+
+  static const _productGridDelay = Duration(seconds: 10);
+
+  /// Asks for the PZNs of the custom product grid, `null` when cancelled. The delay leaves time to open the start
+  /// screen, to test a host app that sets the grid while the screen is already open.
+  ///
+  static Future<({String pzns, bool isDelayed})?> _promptForProductGrid(BuildContext context) {
+    var pzns = '03464237, 00958281';
+    var isDelayed = false;
+    return showDialog<({String pzns, bool isDelayed})>(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('PZNs'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextFormField(initialValue: pzns, autofocus: true, onChanged: (text) => pzns = text),
+                    CheckboxListTile(
+                      title: Text('Set after ${_productGridDelay.inSeconds} seconds'),
+                      contentPadding: EdgeInsets.zero,
+                      value: isDelayed,
+                      onChanged: (value) => setState(() => isDelayed = value ?? false),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop((pzns: pzns.trim(), isDelayed: isDelayed)),
+                  child: const Text('OK'),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
