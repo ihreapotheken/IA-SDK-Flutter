@@ -1,6 +1,6 @@
 ## Unreleased
 
-Native SDK 2.12.0.
+Native SDK: Android 2.12.1, iOS 2.12.0.
 
 ### Added
 
