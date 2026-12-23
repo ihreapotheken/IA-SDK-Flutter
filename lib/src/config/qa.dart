@@ -134,6 +134,11 @@ enum IaSdkQaFeature {
   ///
   showLabTestActivationCodeDetails,
 
+  /// Turns on Global Search 2.0 (recent and popular terms, autocomplete and the new search results), even if the
+  /// pharmacy doesn't have the feature. On Android use [IaSdkQaMockSdkFeatures.isGlobalSearchEnabled].
+  ///
+  enableGlobalSearch,
+
   /// Shows a button on the lab tests screen that opens the status of any lab test by its activation code.
   ///
   showLabTestStatusCheckButton,
@@ -153,6 +158,8 @@ class IaSdkQaMockSdkFeatures {
     this.isOnlinePaymentEnabled = true,
     this.isTrackingEnabled = false,
     this.isCardLinkEnabled = true,
+    this.isGlobalSearchEnabled = false,
+    this.isAppointmentBookingEnabled = false,
   });
 
   /// Whether express delivery is offered.
@@ -171,6 +178,14 @@ class IaSdkQaMockSdkFeatures {
   ///
   final bool isCardLinkEnabled;
 
+  /// Whether Global Search 2.0 is offered. On iOS use [IaSdkQaFeature.enableGlobalSearch].
+  ///
+  final bool isGlobalSearchEnabled;
+
+  /// Whether appointment booking is offered.
+  ///
+  final bool isAppointmentBookingEnabled;
+
   /// Serialises the class data to a JSON-compatible format.
   ///
   Map<String, dynamic> toJson() {
@@ -179,6 +194,8 @@ class IaSdkQaMockSdkFeatures {
       'isOnlinePaymentEnabled': isOnlinePaymentEnabled,
       'isTrackingEnabled': isTrackingEnabled,
       'isCardLinkEnabled': isCardLinkEnabled,
+      'isGlobalSearchEnabled': isGlobalSearchEnabled,
+      'isAppointmentBookingEnabled': isAppointmentBookingEnabled,
     };
   }
 }

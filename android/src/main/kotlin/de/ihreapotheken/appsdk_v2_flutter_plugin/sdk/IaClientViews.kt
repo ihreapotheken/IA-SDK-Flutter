@@ -50,7 +50,9 @@ internal class IaClientNativeView(
         val entryPoint: SdkEntryPoint<*> = when (viewId) {
             IaScreen.StartScreen::class.simpleName -> IaScreen.StartScreen
             IaScreen.CartScreen::class.simpleName -> IaScreen.CartScreen
-            IaScreen.SearchScreen::class.simpleName -> IaScreen.SearchScreen
+            // A focused search field is its own entry point on Android.
+            IaScreen.SearchScreen::class.simpleName ->
+                if (creationParams["focusesOnAppear"] == true) IaScreen.SearchInputScreen else IaScreen.SearchScreen
             IaScreen.PharmacyScreen::class.simpleName -> IaScreen.PharmacyScreen
             IaScreen.ApofinderScreen::class.simpleName -> IaScreen.ApofinderScreen
             IaScreen.RedeemPrescription::class.simpleName -> IaScreen.RedeemPrescription

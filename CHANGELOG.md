@@ -1,9 +1,15 @@
 ## Unreleased
 
-Native SDK: Android 2.11.2, iOS 2.11.0.
+Native SDK: Android 2.12.1, iOS 2.12.0.
 
 ### Added
 
+- Over the counter: `setStartScreenCustomProductGrid(IaCustomProductGrid?)` shows a product grid with the host app's
+  products (title and PZNs) on the SDK start screen, above "Aktuelle Angebote", on both platforms. `null` removes it.
+- `IaSdkNavigationTarget.searchInput` (Android): the user tapped a search field, so the search should open with the
+  field focused. Apps that handle `search` to open their own search tab should handle it too.
+- `IaSdkQaFeature.enableGlobalSearch` (iOS) and `IaSdkQaMockSdkFeatures.isGlobalSearchEnabled` (Android) turn on
+  Global Search 2.0; `IaSdkQaMockSdkFeatures.isAppointmentBookingEnabled` (Android) mocks appointment booking.
 - `IaSdkConfigurationQa.alwaysRecheckLabTestStatus`: re-checks every undecided lab test status whenever a lab test
   list opens, ignoring the re-check interval, on both platforms.
 - `IaSdkQaFeature`: `showLabTestStatusCheckButton` and `alwaysShowCardLinkSavedCardsSearchBar`, iOS QA tools of native
@@ -19,7 +25,7 @@ Native SDK: Android 2.11.2, iOS 2.11.0.
   `IaApofinderScreen` in the core package, `IaProductSearchScreen` in `ia_over_the_counter`, `IaCartScreen` in
   `ia_ordering`, `IaPharmacyScreen` in `ia_pharmacy` and `IaRedeemPrescriptionScreen` in `ia_prescription`, on the
   common base class `IaSdkScreenView`. `IaApofinderScreen(isCancellable:)` and
-  `IaProductSearchScreen(focusesOnAppear:)` take the options of the launch methods, only used on iOS as there. See
+  `IaProductSearchScreen(focusesOnAppear:)` take the options of the launch methods, as there. See
   [Presentation](docs/presentation.md).
 - Android: `embedStyle` and `onDismiss` of embedded SDK screens. An embed style shows a back button, also for
   `IaSdkScreenEmbedStyle.presentation`, as the Android SDK has no close button. `onDismiss` is called for it, and when
@@ -165,6 +171,10 @@ Native SDK: Android 2.11.2, iOS 2.11.0.
 
 ### Changed
 
+- Android: `launchProductSearchRoute(focusesOnAppear: true)` and `IaProductSearchScreen(focusesOnAppear: true)` open
+  the product search with the search field focused (`IaScreen.SearchInputScreen` of native SDK 2.12.0), as on iOS.
+- **Android: CardLink `launch` without `saveCardEnabled` offers to save the card again**, like iOS. Pass
+  `saveCardEnabled: false` to turn it off.
 - **`IaUIConfiguration.supportsLiquidGlass` defaults to `true`**, so SDK screens use Liquid Glass on iOS 26 and later.
   Set it to `false` only if your iOS app is built with Xcode 26 and runs in compatibility mode
   (`UIDesignRequiresCompatibility` set to `true`). See [Appearance](docs/appearance.md).

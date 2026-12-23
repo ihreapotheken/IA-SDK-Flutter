@@ -16,7 +16,7 @@ abstract class IaBaseOverTheCounter extends IaBase {
   /// Launches the product search screen experience on top of the navigation stack.
   ///
   /// [focusesOnAppear] decides whether the search field is focused when the screen opens, `null` keeps the SDK default.
-  /// It's only used on iOS.
+  /// On Android `true` opens the SDK's focused search entry point, `false` and `null` the regular search screen.
   ///
   Future<void> launchProductSearchRoute({
     bool? focusesOnAppear,
@@ -27,4 +27,14 @@ abstract class IaBaseOverTheCounter extends IaBase {
   /// Note: Only supported on iOS.
   ///
   Future<void> clearProductGridCache();
+
+  /// Shows a product grid with the given products on the SDK start screen, above "Aktuelle Angebote". It has the
+  /// same "Mehr laden" and "Alle ansehen" actions as the other product grids there.
+  ///
+  /// The grid is shown only when at least one pzn is not blank. Pass `null` to remove it. The grid is kept in memory
+  /// only, so set it again on every app start. An open start screen updates.
+  ///
+  /// Note: On Android calls made before `IaSdk.initialize` are ignored.
+  ///
+  Future<void> setStartScreenCustomProductGrid(IaCustomProductGrid? customProductGrid);
 }

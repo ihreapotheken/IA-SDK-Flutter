@@ -22,6 +22,8 @@ class ExampleStartupSettings {
     this.isCrashReportingEnabled = true,
     this.qaShowTestPharmaciesInApofinder = true,
     this.qaAlwaysRecheckLabTestStatus = false,
+    this.qaMockGlobalSearch = false,
+    this.qaMockAppointmentBooking = false,
     this.qaFeatures = const {},
   });
 
@@ -75,6 +77,15 @@ class ExampleStartupSettings {
   ///
   final bool qaAlwaysRecheckLabTestStatus;
 
+  /// QA option (Android): mocks the pharmacy's SDK features with Global Search 2.0 on. On iOS use the
+  /// `enableGlobalSearch` QA tool.
+  ///
+  final bool qaMockGlobalSearch;
+
+  /// QA option (Android): mocks the pharmacy's SDK features with appointment booking on.
+  ///
+  final bool qaMockAppointmentBooking;
+
   /// QA tools of the iOS SDK.
   ///
   final Set<IaSdkQaFeature> qaFeatures;
@@ -87,6 +98,13 @@ class ExampleStartupSettings {
       showTestPharmaciesInApofinder: qaShowTestPharmaciesInApofinder,
       alwaysRecheckLabTestStatus: qaAlwaysRecheckLabTestStatus,
       features: qaFeatures,
+      // Mocking replaces all of the pharmacy's SDK features, the others keep their defaults.
+      mockSdkFeatures: qaMockGlobalSearch || qaMockAppointmentBooking
+          ? IaSdkQaMockSdkFeatures(
+              isGlobalSearchEnabled: qaMockGlobalSearch,
+              isAppointmentBookingEnabled: qaMockAppointmentBooking,
+            )
+          : null,
     );
   }
 
@@ -128,6 +146,8 @@ class ExampleStartupSettings {
     bool? isCrashReportingEnabled,
     bool? qaShowTestPharmaciesInApofinder,
     bool? qaAlwaysRecheckLabTestStatus,
+    bool? qaMockGlobalSearch,
+    bool? qaMockAppointmentBooking,
     Set<IaSdkQaFeature>? qaFeatures,
   }) {
     return ExampleStartupSettings(
@@ -143,6 +163,8 @@ class ExampleStartupSettings {
       isCrashReportingEnabled: isCrashReportingEnabled ?? this.isCrashReportingEnabled,
       qaShowTestPharmaciesInApofinder: qaShowTestPharmaciesInApofinder ?? this.qaShowTestPharmaciesInApofinder,
       qaAlwaysRecheckLabTestStatus: qaAlwaysRecheckLabTestStatus ?? this.qaAlwaysRecheckLabTestStatus,
+      qaMockGlobalSearch: qaMockGlobalSearch ?? this.qaMockGlobalSearch,
+      qaMockAppointmentBooking: qaMockAppointmentBooking ?? this.qaMockAppointmentBooking,
       qaFeatures: qaFeatures ?? this.qaFeatures,
     );
   }
@@ -159,6 +181,8 @@ class ExampleStartupSettings {
   static const _crashReportingKey = 'crashReportingEnabled';
   static const _qaTestPharmaciesKey = 'qaShowTestPharmaciesInApofinder';
   static const _qaRecheckLabTestStatusKey = 'qaAlwaysRecheckLabTestStatus';
+  static const _qaMockGlobalSearchKey = 'qaMockGlobalSearch';
+  static const _qaMockAppointmentBookingKey = 'qaMockAppointmentBooking';
   static const _qaFeaturesKey = 'qaFeatures';
 
   static const _keys = {
@@ -174,6 +198,8 @@ class ExampleStartupSettings {
     _crashReportingKey,
     _qaTestPharmaciesKey,
     _qaRecheckLabTestStatusKey,
+    _qaMockGlobalSearchKey,
+    _qaMockAppointmentBookingKey,
     _qaFeaturesKey,
   };
 
@@ -195,6 +221,8 @@ class ExampleStartupSettings {
       isCrashReportingEnabled: values[_crashReportingKey] as bool? ?? defaults.isCrashReportingEnabled,
       qaShowTestPharmaciesInApofinder: values[_qaTestPharmaciesKey] as bool? ?? defaults.qaShowTestPharmaciesInApofinder,
       qaAlwaysRecheckLabTestStatus: values[_qaRecheckLabTestStatusKey] as bool? ?? defaults.qaAlwaysRecheckLabTestStatus,
+      qaMockGlobalSearch: values[_qaMockGlobalSearchKey] as bool? ?? defaults.qaMockGlobalSearch,
+      qaMockAppointmentBooking: values[_qaMockAppointmentBookingKey] as bool? ?? defaults.qaMockAppointmentBooking,
       qaFeatures:
           (values[_qaFeaturesKey] as List?)?.map((name) => IaSdkQaFeature.values.asNameMap()[name]).nonNulls.toSet() ?? defaults.qaFeatures,
     );
@@ -221,6 +249,8 @@ class ExampleStartupSettings {
     await preferences.setBool(_crashReportingKey, isCrashReportingEnabled);
     await preferences.setBool(_qaTestPharmaciesKey, qaShowTestPharmaciesInApofinder);
     await preferences.setBool(_qaRecheckLabTestStatusKey, qaAlwaysRecheckLabTestStatus);
+    await preferences.setBool(_qaMockGlobalSearchKey, qaMockGlobalSearch);
+    await preferences.setBool(_qaMockAppointmentBookingKey, qaMockAppointmentBooking);
     await preferences.setStringList(_qaFeaturesKey, [for (final feature in qaFeatures) feature.name]);
   }
 

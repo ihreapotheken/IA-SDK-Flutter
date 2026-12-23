@@ -27,6 +27,7 @@ import de.ihreapotheken.sdk.core.domain.model.prescription.PrescriptionInsurance
 import de.ihreapotheken.sdk.integrations.api.IaSdk
 import de.ihreapotheken.sdk.integrations.api.IaSdkApofinderConfiguration
 import de.ihreapotheken.sdk.integrations.api.IaSdkConfiguration
+import de.ihreapotheken.sdk.integrations.api.IaCustomProductGrid
 import de.ihreapotheken.sdk.integrations.api.IaUserAddress
 import de.ihreapotheken.sdk.integrations.api.IaUserData
 import de.ihreapotheken.sdk.integrations.api.MockBundlePermissionsSettings
@@ -193,6 +194,11 @@ internal class IaClientMethods(
          * product grid cache API.
          */
         clearProductGridCache,
+
+        /**
+         * Shows a product grid with the host app's products on the start screen, or removes it.
+         */
+        setStartScreenCustomProductGrid,
 
         /**
          * Resets the accepted legal documents. iOS only.
@@ -614,6 +620,38 @@ internal class IaClientMethods(
                 )
             }
 
+            FlutterCall.setStartScreenCustomProductGrid.name -> {
+                val args = call.arguments as? Map<*, *>
+                val grid = args?.get("customProductGrid")
+                val customProductGrid = when (grid) {
+                    null -> null
+                    is Map<*, *> -> {
+                        val title = grid["title"] as? String
+                        val pzns = (grid["pzns"] as? List<*>)?.filterIsInstance<String>()
+                        if (title == null || pzns == null) {
+                            result.error(
+                                "ARG_ERROR",
+                                "Invalid customProductGrid. Expected a String title and a List<String> pzns.",
+                                null,
+                            )
+                            return
+                        }
+                        IaCustomProductGrid(title = title, pzns = pzns)
+                    }
+                    else -> {
+                        result.error(
+                            "ARG_ERROR",
+                            "Invalid customProductGrid. Expected a Map or null.",
+                            null,
+                        )
+                        return
+                    }
+                }
+                // The SDK ignores calls made before init, as documented on the Dart side.
+                bindings.sdkModule.otc.setStartScreenCustomProductGrid(customProductGrid)
+                result.success(null)
+            }
+
             FlutterCall.clearCart.name -> {
                 if (!requireInitialized(result)) return
                 val success = bindings.sdkModule.ordering.deleteCart()
@@ -734,7 +772,9 @@ internal class IaClientMethods(
                 val entryPoint = when (viewId) {
                     IaScreen.StartScreen::class.simpleName -> IaScreen.StartScreen
                     IaScreen.CartScreen::class.simpleName -> IaScreen.CartScreen
-                    IaScreen.SearchScreen::class.simpleName -> IaScreen.SearchScreen
+                    // A focused search field is its own entry point on Android.
+                    IaScreen.SearchScreen::class.simpleName ->
+                        if (args["focusesOnAppear"] == true) IaScreen.SearchInputScreen else IaScreen.SearchScreen
                     IaScreen.PharmacyScreen::class.simpleName -> IaScreen.PharmacyScreen
                     IaScreen.ApofinderScreen::class.simpleName -> IaScreen.ApofinderScreen
                     IaScreen.RedeemPrescription::class.simpleName -> IaScreen.RedeemPrescription
@@ -1124,6 +1164,8 @@ internal class IaClientMethods(
                     isOnlinePaymentEnabled = it["isOnlinePaymentEnabled"] != false,
                     isTrackingEnabled = it["isTrackingEnabled"] == true,
                     isCardLinkEnabled = it["isCardLinkEnabled"] != false,
+                    isGlobalSearchEnabled = it["isGlobalSearchEnabled"] == true,
+                    isAppointmentBookingEnabled = it["isAppointmentBookingEnabled"] == true,
                 )
             },
             mockBundlePermissionsSettings = mockBundlePermissions?.let {

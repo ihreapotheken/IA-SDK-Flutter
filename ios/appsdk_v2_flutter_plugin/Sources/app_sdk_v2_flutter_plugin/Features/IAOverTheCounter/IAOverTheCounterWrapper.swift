@@ -11,4 +11,11 @@ final class IAOverTheCounterWrapper {
         await overTheCounter.clearProductGridCache()
         return nil
     }
+
+    func setStartScreenCustomProductGrid(arguments: Any) throws -> Any? {
+        let arguments = try argumentDecoder.decode(IaSetStartScreenCustomProductGridArguments.self, from: arguments)
+        let overTheCounter = try IASDK.overTheCounter
+        overTheCounter.setStartScreenCustomProductGrid(arguments.mapped)
+        return nil
+    }
 }

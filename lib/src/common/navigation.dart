@@ -73,6 +73,14 @@ enum IaSdkNavigationTarget {
   ///
   search,
 
+  /// SDK intends to open the product search with the search field focused, after the user tapped a search field.
+  /// When you handle it, open your search with the field focused, e.g. with
+  /// `launchProductSearchRoute(focusesOnAppear: true)`.
+  ///
+  /// Note: Only reported on Android.
+  ///
+  searchInput,
+
   /// SDK intends to open the "redeem prescription" screen.
   ///
   /// Note: Only reported on Android.
@@ -95,6 +103,7 @@ enum IaSdkNavigationTarget {
       'apofinder' => IaSdkNavigationTarget.apofinder,
       'start' => IaSdkNavigationTarget.start,
       'search' => IaSdkNavigationTarget.search,
+      'searchInput' => IaSdkNavigationTarget.searchInput,
       'redeemPrescription' => IaSdkNavigationTarget.redeemPrescription,
       'thankYouCompleted' => IaSdkNavigationTarget.thankYouCompleted,
       _ => throw Exception(

@@ -21,4 +21,11 @@ class IaModuleOverTheCounter extends IaBaseOverTheCounter {
   Future<void> clearProductGridCache() async {
     return await _Methods.clearProductGridCache.invoke<void>(null);
   }
+
+  @override
+  Future<void> setStartScreenCustomProductGrid(IaCustomProductGrid? customProductGrid) async {
+    return await _Methods.setStartScreenCustomProductGrid.invoke<void>({
+      'customProductGrid': customProductGrid?.toJson(),
+    });
+  }
 }
