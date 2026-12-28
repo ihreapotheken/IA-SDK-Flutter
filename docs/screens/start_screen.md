@@ -52,14 +52,13 @@ await IaSdk.instance.overTheCounter.setStartScreenCustomProductGrid(
 );
 ```
 
-- Requires the `ia_over_the_counter` package. Call it after `IaSdk.instance.initialize`, on Android earlier calls are
-  ignored.
+- Requires the `ia_over_the_counter` package. You can call it any time after `IaSdk.instance.initialize`, e.g. once
+  the PZNs have loaded from your backend. On Android earlier calls are ignored.
 - Products are shown in the order of the given PZNs. Blank PZNs are ignored, and the grid is shown only if at least one
   PZN is not blank.
 - Product details (e.g. price and availability) always come from the user's selected pharmacy.
-- The grid is kept in memory only, so set it again on every app start.
-- You can set it at any time after initialization, e.g. once the PZNs have loaded from your backend. If the start screen
-  is already open, it updates.
+- If the start screen is already open, it updates.
+- The grid is kept in memory only, it is not remembered after the app is restarted.
 - Pass `null` to remove the grid.
 
 > [!NOTE]

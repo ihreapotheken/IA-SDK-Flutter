@@ -75,8 +75,8 @@ See [SDK Interaction](interaction.md).
 - `launchProductSearchRoute(focusesOnAppear:)` - Shows the [Product Search Screen](screens/product_search_screen.md)
 - `clearProductGridCache()` - Clears the cached products of product grids (iOS only)
 - `setStartScreenCustomProductGrid(IaCustomProductGrid?)` - Shows a product grid with your own products (title and
-  PZNs) on the SDK start screen, above "Aktuelle Angebote"; `null` removes it. Call it after `initialize` on every app
-  start, see [Custom product grid](screens/start_screen.md#custom-product-grid)
+  PZNs) on the SDK start screen, above "Aktuelle Angebote"; `null` removes it. Can be called any time after
+  `initialize`, see [Custom product grid](screens/start_screen.md#custom-product-grid)
 - `IaProductGrid(type:)` - Inline component that shows a grid of products, see [IaProductGrid](components/product_grid.md)
 - `IaProductSearchScreen(focusesOnAppear:)` - The [Product Search Screen](screens/product_search_screen.md) as a widget for your own UI
 
