@@ -39,5 +39,28 @@ Scaffold(
 )
 ```
 
+## Custom product grid
+You can recommend your own products on the start screen. The grid is shown above "Aktuelle Angebote" and has the same
+"Mehr laden" and "Alle ansehen" actions as the other product grids there.
+
+```dart
+await IaSdk.instance.overTheCounter.setStartScreenCustomProductGrid(
+  const IaCustomProductGrid(
+    title: 'Empfohlene Produkte',
+    pzns: ['03464237', '00958281'],
+  ),
+);
+```
+
+- Requires the `ia_over_the_counter` package. Call it after `IaSdk.instance.initialize`, on Android earlier calls are
+  ignored.
+- Products are shown in the order of the given PZNs. Blank PZNs are ignored, and the grid is shown only if at least one
+  PZN is not blank.
+- Product details (e.g. price and availability) always come from the user's selected pharmacy.
+- The grid is kept in memory only, so set it again on every app start.
+- You can set it at any time after initialization, e.g. once the PZNs have loaded from your backend. If the start screen
+  is already open, it updates.
+- Pass `null` to remove the grid.
+
 > [!NOTE]
 > Read [Presentation](../presentation.md) in order to understand how IA SDK screens can be presented in your app.
