@@ -6,6 +6,9 @@ import android.os.Looper
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.ComposeView
@@ -143,8 +146,11 @@ private class IaComponentSizeReporter(
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    /** Last reported height in pixels, `null` before the first report. */
-    private var reportedHeight: Int? = null
+    /**
+     * Last reported height in pixels, `null` before the first report. Compose state, as the layout depends on it: a
+     * component with a height set by the app is laid out within that height once its own has been reported.
+     */
+    private var reportedHeight by mutableStateOf<Int?>(null)
     private var reportedWidth = -1
     private var reportedLayoutWidth = -1
 
@@ -165,10 +171,10 @@ private class IaComponentSizeReporter(
         // Also reported again for a new layout width: Flutter waits for the size measured against it.
         if (width == reportedWidth && height == reportedHeight && layoutWidth == reportedLayoutWidth) return
         reportedWidth = width
-        reportedHeight = height
         reportedLayoutWidth = layoutWidth
-        // Posted, as this runs during Compose's layout pass.
+        // Posted, as this runs during Compose's layout pass, which reads the reported height.
         mainHandler.post {
+            reportedHeight = height
             channel.invokeMethod(
                 "updateComponentSize",
                 mapOf(
