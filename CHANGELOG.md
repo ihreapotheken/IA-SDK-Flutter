@@ -91,6 +91,8 @@ Native SDK: Android 2.12.1, iOS 2.12.0.
   argument errors name the field.
 - `IaProductGrid` kept its first options; changed options now recreate the native grid.
 - Inline components didn't shrink to empty, and didn't grow when more width became available.
+- Android: an inline component with a height set by the app, such as an `IaCartButton` in a `SizedBox`, could be cut off
+  at the bottom instead of fitting that height.
 - CardLink on iOS:
   - With the `uploadPrescriptions` finish action, the added prescriptions and `willExit` weren't reported.
   - `launch` reset the SDK-wide color palette. Without colors it's now kept; passed colors last until CardLink
